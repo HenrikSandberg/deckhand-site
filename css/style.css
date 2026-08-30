@@ -1,0 +1,411 @@
+/* MTG Spellbook — site styles
+   Palette sampled from the App Store screenshots so the images blend into the page. */
+
+:root {
+  --bg-deep: #131420;
+  --bg: #171826;
+  --bg-glow: #2d2a45;
+  --surface: #1e1f30;
+  --surface-2: #24253a;
+  --border: #33344d;
+
+  --text: #f2f1f7;
+  --text-dim: #a9a7bd;
+  --text-faint: #7c7a92;
+
+  --gold: #e8cfa0;
+  --gold-bright: #f7e7c4;
+  --lav: #9b88bd;
+
+  --radius: 16px;
+  --radius-lg: 22px;
+  --maxw: 1080px;
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg-deep);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+/* The glow sits on a fixed pseudo-element rather than
+   `background-attachment: fixed`, which iOS Safari does not honour. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 60% at 50% 0%,
+              var(--bg-glow) 0%, var(--bg) 45%, var(--bg-deep) 100%);
+  pointer-events: none;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-bright); text-decoration: underline; }
+
+/* ---------- nav ---------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--text);
+  font-size: 16px;
+}
+.nav-brand:hover { text-decoration: none; color: var(--text); }
+.nav-brand img { width: 30px; height: 30px; border-radius: 7px; }
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  font-size: 15px;
+}
+.nav-links a { color: var(--text-dim); }
+.nav-links a:hover { color: var(--gold); text-decoration: none; }
+
+/* ---------- hero ---------- */
+
+.hero {
+  text-align: center;
+  padding: 56px 0 40px;
+}
+
+.hero-icon {
+  width: 132px;
+  height: 132px;
+  margin-bottom: 28px;
+  filter: drop-shadow(0 12px 40px rgba(232, 207, 160, 0.22));
+}
+
+.hero h1 {
+  font-size: clamp(31px, 6.4vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.hero .tagline {
+  font-size: clamp(16.5px, 2.6vw, 23px);
+  color: var(--text-dim);
+  max-width: 620px;
+  margin: 0 auto 32px;
+  line-height: 1.5;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.cta-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 16px;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+.btn-primary {
+  background: var(--gold);
+  color: #241f14;
+}
+.btn-primary:hover { background: var(--gold-bright); color: #241f14; }
+
+.btn-ghost {
+  border-color: var(--border);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+.btn-ghost:hover { border-color: var(--lav); color: var(--text); }
+
+.platforms {
+  margin-top: 22px;
+  margin-bottom: 0;
+  font-size: 14px;
+  color: var(--text-faint);
+  max-width: 330px;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+/* The landscape Mac shots carry their headline as baked-in pixels, which stops
+   being legible on a phone. Swap in the portrait equivalent below 640px. */
+.wide-only { display: block; }
+.narrow-only { display: none; }
+
+/* ---------- sections ---------- */
+
+section { padding: 56px 0; }
+
+.section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 44px;
+}
+.section-head h2 {
+  font-size: clamp(27px, 4vw, 37px);
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+.section-head p {
+  color: var(--text-dim);
+  margin: 0;
+  font-size: 18px;
+}
+
+/* ---------- screenshot gallery ----------
+   The screenshots already carry their own headline and background,
+   so they are shown edge to edge with no extra chrome around them. */
+
+.shots {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.shot-row {
+  display: grid;
+  gap: 26px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* A single portrait shot would be overwhelming at full width. */
+.shot-single {
+  display: flex;
+  justify-content: center;
+}
+.shot-single .shot {
+  max-width: 620px;
+}
+
+/* ---------- feature list ---------- */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.feature {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 24px 26px;
+}
+
+.feature h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--gold-bright);
+  letter-spacing: -0.01em;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+/* ---------- content pages (support / privacy) ---------- */
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 24px;
+}
+
+.page h1 {
+  font-size: clamp(32px, 5vw, 44px);
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+
+.page .updated {
+  color: var(--text-faint);
+  font-size: 14px;
+  margin: 0 0 40px;
+}
+
+.page h2 {
+  font-size: 23px;
+  margin: 44px 0 12px;
+  letter-spacing: -0.01em;
+}
+
+.page h3 {
+  font-size: 18px;
+  margin: 30px 0 8px;
+  color: var(--gold-bright);
+}
+
+.page p, .page li { color: var(--text-dim); }
+.page li { margin-bottom: 9px; }
+.page ul { padding-left: 22px; }
+.page strong { color: var(--text); font-weight: 600; }
+
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin: 28px 0;
+}
+.callout p:first-child { margin-top: 0; }
+.callout p:last-child { margin-bottom: 0; }
+
+.email {
+  display: inline-block;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- faq ---------- */
+
+.faq details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.faq summary {
+  cursor: pointer;
+  padding: 17px 22px;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+  position: relative;
+  padding-right: 48px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 22px;
+  top: 15px;
+  font-size: 21px;
+  color: var(--gold);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.faq details[open] summary::after { content: "\2013"; }
+.faq summary:hover { background: var(--surface-2); }
+
+.faq .answer {
+  padding: 0 22px 18px;
+  color: var(--text-dim);
+  font-size: 15.5px;
+}
+.faq .answer p:first-child { margin-top: 0; }
+.faq .answer p:last-child { margin-bottom: 0; }
+
+/* ---------- footer ---------- */
+
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+  padding: 36px 0 56px;
+  font-size: 14.5px;
+  color: var(--text-faint);
+}
+
+.footer-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.footer-links a { color: var(--text-dim); }
+
+.disclaimer {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-faint);
+  max-width: 720px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 820px) {
+  .shot-row { grid-template-columns: repeat(2, 1fr); }
+  section { padding: 40px 0; }
+}
+
+@media (max-width: 640px) {
+  .wide-only { display: none; }
+  .narrow-only { display: block; }
+}
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .shot-row { grid-template-columns: 1fr; }
+  .hero { padding: 32px 0 24px; }
+  .hero-icon { width: 104px; height: 104px; }
+  .nav-links { gap: 16px; font-size: 14px; }
+  .btn { padding: 12px 22px; font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn:hover { transform: none; }
+}

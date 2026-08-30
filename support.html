@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — MTG Spellbook</title>
+<meta name="description" content="Support, bug reports and frequently asked questions for MTG Spellbook.">
+<meta name="theme-color" content="#131420">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav">
+    <a class="nav-brand" href="index.html">
+      <img src="img/icon.png" alt="">
+      MTG Spellbook
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </nav>
+</div>
+
+<main class="page">
+  <h1>Support</h1>
+  <p class="updated">MTG Spellbook is made by one person, so replies come from a human — usually within a few days.</p>
+
+  <div class="callout">
+    <p><strong>Email me:</strong></p>
+    <p><a class="email" href="mailto:support@getspellbook.app">support@getspellbook.app</a></p>
+    <p style="margin-bottom:0">
+      Bug reports are welcome and so are feature requests. If you're reporting
+      something broken, the section below tells you what to include so I can
+      actually fix it.
+    </p>
+  </div>
+
+  <h2>Reporting a bug</h2>
+  <p>Four things make a bug report far easier to act on:</p>
+  <ul>
+    <li><strong>What you did</strong> — the steps that led to it, in order.</li>
+    <li><strong>What you expected</strong>, and <strong>what happened instead</strong>.</li>
+    <li><strong>Your device and version</strong> — for example "iPhone 16 Pro, iOS 26.5". The app version is at the bottom of Settings.</li>
+    <li><strong>A screenshot or screen recording</strong>, if the problem is something you can see.</li>
+  </ul>
+  <p>
+    If the app crashed, please leave crash reporting turned on in
+    <em>Settings &rsaquo; Privacy &amp; Security &rsaquo; Analytics &amp; Improvements &rsaquo;
+    Share With App Developers</em>. Apple then sends me the crash log with no
+    personal information attached, which usually points straight at the cause.
+  </p>
+
+  <h2>Frequently asked</h2>
+
+  <div class="faq">
+
+    <details>
+      <summary>Do I need an account?</summary>
+      <div class="answer">
+        <p>
+          No. There's no sign-up and no password. Your collection lives on your
+          device, and if you're signed in to iCloud it syncs privately between
+          your own devices. See the <a href="privacy.html">privacy policy</a>.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>My decks aren't syncing between my iPhone and my Mac.</summary>
+      <div class="answer">
+        <p>Sync runs on Apple's iCloud, so it's worth checking, in order:</p>
+        <ul>
+          <li>Both devices are signed in to the <strong>same Apple Account</strong>.</li>
+          <li><em>Settings &rsaquo; [your name] &rsaquo; iCloud &rsaquo; iCloud Drive</em> is on.</li>
+          <li>MTG Spellbook is enabled in the list of apps using iCloud.</li>
+          <li>Both devices have a working network connection.</li>
+        </ul>
+        <p>
+          The first sync after installing on a new device can take a few minutes,
+          and iCloud sometimes waits for the device to be charging or on Wi-Fi.
+          If it still hasn't moved after a while, email me.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Does it work offline?</summary>
+      <div class="answer">
+        <p>
+          Yes. Your library, decks and wishlist are stored on the device, so
+          everything you've already added works with no connection. You need
+          network access to search for new cards, load card images you haven't
+          seen before, and refresh prices.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Where do the card data and prices come from?</summary>
+      <div class="answer">
+        <p>
+          Card text, images, legality and prices come from
+          <a href="https://scryfall.com" rel="noopener">Scryfall</a>, with some
+          set data from <a href="https://mtgjson.com" rel="noopener">MTGJSON</a>.
+          Prices are Scryfall's market figures and are a guide, not an appraisal —
+          what a card actually sells for depends on condition, printing and
+          where you're selling it.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>The card scanner isn't recognising a card.</summary>
+      <div class="answer">
+        <p>
+          The scanner reads the card's <em>title</em>, so it needs that line to be
+          legible. Even lighting with no glare across the top of the card helps
+          most, as does holding the card flat and filling more of the frame.
+        </p>
+        <p>
+          Heavily stylised titles, borderless and alternate-art printings, and
+          non-English cards are the usual failures. When a scan won't land, search
+          for the card by name instead — the result is the same.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>A card shows the wrong price, or a price that looks stale.</summary>
+      <div class="answer">
+        <p>
+          Prices are refreshed in batches rather than on every launch, so a card
+          you just added can briefly show an older figure. The app also re-verifies
+          the whole library periodically. If a price is still wrong after a day or
+          two, it's most likely wrong at the source — check the card on Scryfall,
+          and tell me if the app disagrees with it.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>The app says I've over-allocated a card.</summary>
+      <div class="answer">
+        <p>
+          That warning means more deck slots use a card than the number of physical
+          copies you own — two decks both wanting your single Sol Ring, for example.
+          It's informational: nothing is broken, and the app won't stop you. Either
+          buy another copy or drop it from one of the decks.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I get my data out?</summary>
+      <div class="answer">
+        <p>
+          Yes, and without asking me. The library exports to CSV or JSON, and decks
+          export as plain-text decklists or JSON, so nothing is locked in. Deleting
+          the app removes the local copy; to remove the synced copy as well, delete
+          the app's data from iCloud in your Apple Account settings.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Will you add [feature]?</summary>
+      <div class="answer">
+        <p>
+          Maybe — ask. I keep a list, and requests that several people ask for tend
+          to move up it. I can't promise a date for anything, and I'd rather say
+          that than pretend otherwise.
+        </p>
+      </div>
+    </details>
+
+  </div>
+
+  <h2>Still stuck?</h2>
+  <p>
+    Email <a href="mailto:support@getspellbook.app">support@getspellbook.app</a>
+    and describe what's happening. There's no ticket system and no bot — it comes
+    straight to me.
+  </p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:support@getspellbook.app">Contact</a>
+    </div>
+    <p class="disclaimer">
+      &copy; 2026 Henrik Sandberg. MTG Spellbook is unofficial Fan Content
+      permitted under the Wizards of the Coast Fan Content Policy. Not approved
+      or endorsed by Wizards. Portions of the materials used are property of
+      Wizards of the Coast. &copy; Wizards of the Coast LLC. Card data and
+      images are provided by
+      <a href="https://scryfall.com" rel="noopener">Scryfall</a>.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
