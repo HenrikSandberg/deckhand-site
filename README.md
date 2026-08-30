@@ -27,7 +27,7 @@ a minute.
 three pages. Replace all of them at once:
 
 ```bash
-grep -rl 'support@getspellbook.app' . | xargs sed -i '' 's/support@spellbook\.example/YOUR@ADDRESS/g'
+grep -rl 'support@getspellbook.app' . | xargs sed -i '' 's/support@getspellbook\.app/YOUR@ADDRESS/g'
 ```
 
 **Adding the App Store link once the app is live** — in `index.html`, find the
