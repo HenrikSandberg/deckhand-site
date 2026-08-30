@@ -1,9 +1,9 @@
-# MTG Spellbook — website
+# Deckhand — website
 
-The marketing, support and privacy pages for the MTG Spellbook app, served by
+The marketing, support and privacy pages for the Deckhand app, served by
 GitHub Pages.
 
-**Live at:** https://henriksandberg.github.io/mtg-spellbook-site/
+**Live at:** https://henriksandberg.github.io/deckhand-site/
 
 The app source lives in a separate, private repository. This repo contains only
 the website.
@@ -27,7 +27,7 @@ a minute.
 three pages. Replace all of them at once:
 
 ```bash
-grep -rl 'support@getspellbook.app' . | xargs sed -i '' 's/support@getspellbook\.app/YOUR@ADDRESS/g'
+grep -rl 'support@getdeckhand.app' . | xargs sed -i '' 's/support@getdeckhand\.app/YOUR@ADDRESS/g'
 ```
 
 **Adding the App Store link once the app is live** — in `index.html`, find the
