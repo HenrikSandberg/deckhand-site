@@ -12,33 +12,42 @@ the website.
 
 ```text
 index.html      Landing page — hero, screenshots, feature list
-support.html    Support contact and FAQ  (App Store "Support URL")
-privacy.html    Privacy policy           (App Store "Privacy Policy URL")
+guide.html      User guide — how every part of the app works
+support.html    FAQ and the bug-report form   (App Store "Support URL")
+privacy.html    Privacy policy                (App Store "Privacy Policy URL")
 css/style.css   All styling, no framework or build step
+js/support.js   Sends the support form to the Worker
 img/            App icon and App Store screenshots (WebP)
+worker/         Cloudflare Worker that turns form reports into GitHub issues
 ```
 
 There is no build step. Edit the HTML, commit, push — Pages redeploys in about
 a minute.
 
+## Bug reports become GitHub issues
+
+The form on `support.html` posts to the `deckhand-support` Cloudflare Worker
+(`worker/`), which files an issue in the private `HenrikSandberg/Deckhand`
+repository with the label `from-website` plus `bug`, `enhancement` or
+`question`. The reporter's email, if given, is never put in the issue; it is
+kept in Workers KV (EU) for 180 days so you can reply. Spam protection is
+Cloudflare Turnstile, a honeypot field, and 5 reports per IP per hour.
+
+Setup, secrets and deployment are in [`worker/README.md`](worker/README.md).
+The Worker must be deployed and its two secrets set before the form works;
+until then it answers with a "couldn't reach the server" message.
+
 ## Editing
-
-**Changing the support email** — it appears in a handful of places across the
-three pages. Replace all of them at once:
-
-```bash
-grep -rl 'support@getdeckhand.app' . | xargs sed -i '' 's/support@getdeckhand\.app/YOUR@ADDRESS/g'
-```
 
 **Adding the App Store link once the app is live** — in `index.html`, find the
 `<span class="btn btn-primary">Coming soon to the App Store</span>` line. The
 HTML comment directly above it has the replacement markup ready to fill in.
 
-**Swapping screenshots** — drop new files in `img/` and update the `src` in
-`index.html`. Source PNGs were converted with:
+**Swapping screenshots** — the App Store renders live in the app repository under
+`Design/app-store-screenshots/`. Convert with:
 
 ```bash
-cwebp -q 82 -resize 800 0 iphone-shot.png -o img/iphone-shot.webp
+cwebp -q 82 -resize 600 0 iphone-6.9-1320-1.png -o img/iphone-1-decks.webp
 ```
 
 ## Previewing locally

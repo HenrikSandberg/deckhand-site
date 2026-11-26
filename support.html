@@ -9,6 +9,9 @@
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="stylesheet" href="css/style.css">
+<link rel="canonical" href="https://henriksandberg.github.io/deckhand-site/support.html">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="js/support.js" defer></script>
 </head>
 <body>
 
@@ -20,7 +23,8 @@
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="support.html">Support</a>
+      <a href="guide.html">Guide</a>
+      <a href="support.html" aria-current="page">Support</a>
       <a href="privacy.html">Privacy</a>
     </div>
   </nav>
@@ -31,12 +35,12 @@
   <p class="updated">Deckhand is made by one person, so replies come from a human — usually within a few days.</p>
 
   <div class="callout">
-    <p><strong>Email me:</strong></p>
-    <p><a class="email" href="mailto:support@getdeckhand.app">support@getdeckhand.app</a></p>
+    <p><strong>Found a bug, or have an idea?</strong></p>
     <p style="margin-bottom:0">
-      Bug reports are welcome and so are feature requests. If you're reporting
-      something broken, the section below tells you what to include so I can
-      actually fix it.
+      Use the <a href="#contact">form at the bottom of this page</a>. Every report
+      lands straight in my issue tracker, gets a number, and is read by me &mdash;
+      there's no bot in between. Looking for how something works? The
+      <a href="guide.html">user guide</a> walks through every part of the app.
     </p>
   </div>
 
@@ -45,7 +49,7 @@
   <ul>
     <li><strong>What you did</strong> — the steps that led to it, in order.</li>
     <li><strong>What you expected</strong>, and <strong>what happened instead</strong>.</li>
-    <li><strong>Your device and version</strong> — for example "iPhone 16 Pro, iOS 26.5". The app version is at the bottom of Settings.</li>
+    <li><strong>Your device and version</strong> — for example "iPhone 16 Pro, iOS 26.5". You can find the Deckhand version in the iOS Settings app under <em>General &rsaquo; iPhone Storage &rsaquo; Deckhand</em>, or on the Mac with <em>Deckhand &rsaquo; About Deckhand</em>.</li>
     <li><strong>A screenshot or screen recording</strong>, if the problem is something you can see.</li>
   </ul>
   <p>
@@ -168,11 +172,56 @@
     </details>
 
     <details>
+      <summary>What does the tip jar unlock?</summary>
+      <div class="answer">
+        <p>
+          Nothing &mdash; because nothing in Deckhand is locked. Tips are optional
+          one-off purchases that support development. As a small thank you, tipping
+          lets you choose one of the alternative app icons. Tips are not
+          subscriptions and never renew.
+        </p>
+        <p>
+          If the tip jar says tips aren't available, the App Store couldn't be reached
+          or purchases are turned off in <em>Screen Time &rsaquo; Content &amp; Privacy
+          Restrictions</em>.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Nearby Trade can't find the other person.</summary>
+      <div class="answer">
+        <p>Nearby Trade connects two devices directly over the local network. Check that:</p>
+        <ul>
+          <li>Both devices are on the <strong>same Wi-Fi network</strong> (guest networks often block devices from seeing each other).</li>
+          <li>Deckhand is allowed to use the local network: <em>Settings &rsaquo; Privacy &amp; Security &rsaquo; Local Network &rsaquo; Deckhand</em>.</li>
+          <li>Both people have Nearby Trade open at the same time.</li>
+        </ul>
+        <p>
+          When the devices find each other, both screens show a six-digit code. Only
+          continue if the codes match &mdash; that's what guarantees you're connected
+          to the person in front of you.
+        </p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Is Deckhand made by Wizards of the Coast?</summary>
+      <div class="answer">
+        <p>
+          No. Deckhand is an unofficial, fan-made app. It is not produced, endorsed or
+          supported by, or affiliated with, Wizards of the Coast.
+        </p>
+      </div>
+    </details>
+
+    <details>
       <summary>Will you add [feature]?</summary>
       <div class="answer">
         <p>
-          Maybe — ask. I keep a list, and requests that several people ask for tend
-          to move up it. I can't promise a date for anything, and I'd rather say
+          Maybe &mdash; ask, using the <a href="#contact">form below</a> with
+          &ldquo;Feature request&rdquo; selected. Requests that several people ask
+          for tend to move up the list. I can't promise a date for anything, and I'd rather say
           that than pretend otherwise.
         </p>
       </div>
@@ -180,12 +229,110 @@
 
   </div>
 
-  <h2>Still stuck?</h2>
+  <h2 id="contact">Report a problem or suggest a feature</h2>
   <p>
-    Email <a href="mailto:support@getdeckhand.app">support@getdeckhand.app</a>
-    and describe what's happening. There's no ticket system and no bot — it comes
-    straight to me.
+    A good bug report tells me what you did, what you expected to happen and what
+    happened instead. Your device, system version and Deckhand version help a lot too.
   </p>
+
+  <noscript>
+    <div class="callout">
+      <p>This form needs JavaScript. Please turn it on for this page and reload.</p>
+    </div>
+  </noscript>
+
+  <form id="support-form" class="form" hidden novalidate
+        data-endpoint="https://deckhand-support.henriksandberg.workers.dev/issue"
+        data-lang="en">
+
+    <fieldset class="field">
+      <legend>What is it about?</legend>
+      <div class="choices">
+        <label><input type="radio" name="kind" value="bug" checked> Bug report</label>
+        <label><input type="radio" name="kind" value="feature"> Feature request</label>
+        <label><input type="radio" name="kind" value="question"> Question</label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="title">Title</label>
+      <span class="hint" id="title-hint">A short summary, for example &ldquo;Deck value chart is empty after importing a decklist&rdquo;.</span>
+      <input type="text" id="title" name="title" required minlength="3" maxlength="120" aria-describedby="title-hint" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <span class="hint" id="description-hint">For a bug: the steps that lead to it, what you expected, and what happened instead. For an idea: what you want to do and why.</span>
+      <textarea id="description" name="description" required minlength="10" maxlength="5000" aria-describedby="description-hint"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="platform">Device</label>
+        <select id="platform" name="platform" required>
+          <option value="iphone">iPhone</option>
+          <option value="ipad">iPad</option>
+          <option value="mac">Mac</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="osVersion">System version <span class="optional">(optional)</span></label>
+        <input type="text" id="osVersion" name="osVersion" maxlength="40" placeholder="iOS 27.1" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="appVersion">Deckhand version <span class="optional">(optional)</span></label>
+        <input type="text" id="appVersion" name="appVersion" maxlength="40" placeholder="1.0 (109)" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email <span class="optional">(optional)</span></label>
+      <span class="hint" id="email-hint">Only used to reply to you. It is never published and is deleted after 180 days.</span>
+      <input type="email" id="email" name="email" maxlength="254" aria-describedby="email-hint" autocomplete="email">
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="website">Leave this field empty</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <p class="notice">
+      What you write (except your email) becomes an issue in Deckhand&rsquo;s GitHub
+      issue tracker. Please don&rsquo;t include personal information. See the
+      <a href="privacy.html#support-form">privacy policy</a> for how reports are handled.
+    </p>
+
+    <div class="turnstile">
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGDIUZB4vdKABY5D" data-language="en" data-theme="dark" data-action="support-form"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Send</button>
+
+    <div id="form-status" class="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <script type="application/json" id="support-strings">
+  {
+    "sending": "Sending…",
+    "send": "Send",
+    "success": "Thanks! Your report is #{number}.",
+    "successNoNumber": "Thanks! Your report has been sent.",
+    "missingTitle": "Please write a title of at least 3 characters.",
+    "missingDescription": "Please write a description of at least 10 characters.",
+    "invalidEmail": "That email address doesn’t look right. Check it, or leave the field empty.",
+    "turnstileMissing": "Please wait for the spam check to finish, then try again.",
+    "error.invalid_field": "Something in the form isn’t valid. Check the fields and try again.",
+    "error.bad_request": "The report couldn’t be read. Please reload the page and try again.",
+    "error.too_large": "The report is too long. Please shorten the description.",
+    "error.turnstile_failed": "The spam check failed. Please wait a moment and try again.",
+    "error.rate_limited": "You’ve sent several reports in a short time. Please try again in an hour.",
+    "error.github_failed": "The report couldn’t be saved right now. Please try again later.",
+    "error.forbidden_origin": "This form can only be sent from Deckhand’s website.",
+    "error.network": "Couldn’t reach the server. Check your connection and try again.",
+    "error.unknown": "Something went wrong. Please try again later."
+  }
+  </script>
 </main>
 
 <footer>
@@ -194,7 +341,8 @@
       <a href="index.html">Home</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy Policy</a>
-      <a href="mailto:support@getdeckhand.app">Contact</a>
+      <a href="guide.html">Guide</a>
+      <a href="support.html#contact">Report a bug</a>
     </div>
     <p class="disclaimer">
       &copy; 2026 Henrik Sandberg. Deckhand is unofficial Fan Content

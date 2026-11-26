@@ -1,0 +1,9 @@
+{
+  "name": "deckhand-support",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker behind the support form on the Deckhand website. No dependencies.",
+  "scripts": {
+    "test": "node --test test/index.js"
+  }
+}

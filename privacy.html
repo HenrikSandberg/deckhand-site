@@ -20,6 +20,7 @@
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
+      <a href="guide.html">Guide</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
     </div>
@@ -28,7 +29,7 @@
 
 <main class="page">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 30 August 2026 &middot; Applies to Deckhand for iPhone, iPad and Mac</p>
+  <p class="updated">Last updated: 26 November 2026</p>
 
   <div class="callout">
     <p style="margin-bottom:0">
@@ -43,8 +44,8 @@
   <h2>Who is responsible</h2>
   <p>
     Deckhand is developed and published by Henrik Sandberg, an independent
-    developer. For anything in this policy, contact
-    <a href="mailto:support@getdeckhand.app">support@getdeckhand.app</a>.
+    developer. For anything in this policy, use the
+    <a href="support.html#contact">contact form on the support page</a>.
   </p>
 
   <h2>What the app stores</h2>
@@ -128,9 +129,9 @@
   </ul>
   <p>
     Two things are worth naming because they are easy to overlook. If you
-    <strong>email me</strong>, I obviously have your email address and whatever
-    you wrote; I keep it only as long as it takes to sort your question out, and
-    use it for nothing else. And if you have opted in to sharing analytics with
+    <strong>send a report through the support form</strong>, I receive what you
+    wrote &mdash; how that is handled is described
+    <a href="#support-form">below</a>. And if you have opted in to sharing analytics with
     developers in iOS, <strong>Apple</strong> may send me aggregated crash
     reports and download statistics. Apple strips identifying information from
     these before I see them — they tell me an app version crashed on a device
@@ -158,14 +159,41 @@
   </ul>
   <p>
     For data held in your iCloud account, Apple is the processor and Apple's own
-    privacy tools apply. If you have emailed me and want that correspondence
-    deleted, just ask.
+    privacy tools apply. If you have sent a report and want it, or the
+    email address you left with it, deleted before the 180 days are up, say so
+    through the support form and include the report number.
   </p>
+
+  <h2 id="support-form">The support form on this website</h2>
+  <p>When you send a report with the form on the <a href="support.html">support page</a>:</p>
+  <ul>
+    <li>
+      <strong>Your report becomes a GitHub issue.</strong> The type, title, description,
+      device, system version and Deckhand version become an issue in Deckhand&rsquo;s
+      GitHub repository, so please don&rsquo;t include personal information.
+    </li>
+    <li>
+      <strong>Your email address, if you give one,</strong> is never put in the issue.
+      It is stored privately in Cloudflare Workers KV, in a storage area restricted to
+      the EU, together with the issue number. It is used only to reply to you, and it
+      is deleted automatically after 180 days.
+    </li>
+    <li>
+      <strong>Spam protection.</strong> The form uses Cloudflare Turnstile to tell people
+      from bots. Cloudflare processes some technical data about your browser and
+      connection for this; see
+      <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Cloudflare&rsquo;s Turnstile privacy addendum</a>.
+      To stop abuse, the form&rsquo;s server also keeps a one-way hash of your IP address
+      (never the address itself) for one hour to count how many reports have been sent.
+      Your IP address is never put in the issue.
+    </li>
+  </ul>
 
   <h2>This website</h2>
   <p>
     This site is a set of static pages hosted on GitHub Pages. It sets no
-    cookies, embeds no analytics and loads no third-party fonts or scripts. As
+    cookies, embeds no analytics and loads no third-party fonts. The only
+    third-party script is Cloudflare Turnstile, and only on the support page. As
     with any web host, GitHub records standard server logs, including IP
     addresses, for security purposes — see
     <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>.
@@ -180,8 +208,8 @@
 
   <h2>Contact</h2>
   <p>
-    Questions about privacy, or anything else:
-    <a class="email" href="mailto:support@getdeckhand.app">support@getdeckhand.app</a>
+    Questions about privacy, or anything else: use the
+    <a href="support.html#contact">contact form on the support page</a>.
   </p>
 </main>
 
@@ -191,7 +219,8 @@
       <a href="index.html">Home</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy Policy</a>
-      <a href="mailto:support@getdeckhand.app">Contact</a>
+      <a href="guide.html">Guide</a>
+      <a href="support.html#contact">Report a bug</a>
     </div>
     <p class="disclaimer">
       &copy; 2026 Henrik Sandberg. Deckhand is unofficial Fan Content
