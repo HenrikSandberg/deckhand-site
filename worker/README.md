@@ -79,7 +79,7 @@ In the Cloudflare dashboard, Turnstile ▸ the widget with site key
 ### 3. KV namespace
 
 The binding `CONTACTS` points to the namespace `deckhand-support-contacts`
-(`REPLACE_WITH_DECKHAND_KV_NAMESPACE_ID`). The privacy policy says the email addresses are
+(`b789fa82ef584e13a5b5e658421de40c`). The privacy policy says the email addresses are
 stored in the EU, so the namespace must have been created with the **EU
 jurisdiction** (Storage & databases ▸ Workers KV shows it). A jurisdiction can only be
 set when a namespace is created. If it doesn't have one, create a new namespace and
@@ -122,7 +122,7 @@ curl -X PUT "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/s
         "main_module": "index.js",
         "compatibility_date": "2026-11-01",
         "bindings": [
-          { "type": "kv_namespace", "name": "CONTACTS", "namespace_id": "REPLACE_WITH_DECKHAND_KV_NAMESPACE_ID" },
+          { "type": "kv_namespace", "name": "CONTACTS", "namespace_id": "b789fa82ef584e13a5b5e658421de40c" },
           { "type": "plain_text", "name": "GITHUB_REPO", "text": "HenrikSandberg/Deckhand" },
           { "type": "plain_text", "name": "ALLOWED_ORIGINS", "text": "https://henriksandberg.github.io" }
         ],
@@ -153,14 +153,14 @@ key `issue-<number>`:
 - Wrangler:
 
   ```bash
-  npx wrangler kv key get --remote --namespace-id=REPLACE_WITH_DECKHAND_KV_NAMESPACE_ID issue-123
+  npx wrangler kv key get --remote --namespace-id=b789fa82ef584e13a5b5e658421de40c issue-123
   ```
 
 The entry expires by itself after 180 days. If someone asks for their address to be
 deleted earlier:
 
 ```bash
-npx wrangler kv key delete --remote --namespace-id=REPLACE_WITH_DECKHAND_KV_NAMESPACE_ID issue-123
+npx wrangler kv key delete --remote --namespace-id=b789fa82ef584e13a5b5e658421de40c issue-123
 ```
 
 ## Rotating the GitHub token

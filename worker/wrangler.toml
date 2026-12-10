@@ -15,7 +15,7 @@ ALLOW_LOCALHOST = "false"
 # and rate-limit counters (rate-<sha256 of IP>, 1 hour).
 [[kv_namespaces]]
 binding = "CONTACTS"
-id = "REPLACE_WITH_DECKHAND_KV_NAMESPACE_ID"
+id = "b789fa82ef584e13a5b5e658421de40c"
 
 # Workers Logs are left off on purpose: invocation logs include request metadata such
 # as the visitor's IP address, which the privacy policy says is not stored. The Worker
