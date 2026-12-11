@@ -67,28 +67,24 @@
       <summary>Do I need an account?</summary>
       <div class="answer">
         <p>
-          No. There's no sign-up and no password. Your collection lives on your
-          device, and if you're signed in to iCloud it syncs privately between
-          your own devices. See the <a href="privacy.html">privacy policy</a>.
+          Yes. Deckhand is a full <strong>cloud-based service</strong>. Sign in
+          with Apple, Google, or email &amp; password so your library, decks,
+          wishlist, game history, friends, and Cloud Live Counter rooms stay
+          synced across iPhone, iPad, Mac, and Android. See the
+          <a href="privacy.html">privacy policy</a>.
         </p>
       </div>
     </details>
 
     <details>
-      <summary>My decks aren't syncing between my iPhone and my Mac.</summary>
+      <summary>My decks aren't syncing between my iPad and my Android phone (or Mac).</summary>
       <div class="answer">
-        <p>Sync runs on Apple's iCloud, so it's worth checking, in order:</p>
+        <p>Sync runs on Deckhand Cloud (Firebase, hosted in Europe). Check that:</p>
         <ul>
-          <li>Both devices are signed in to the <strong>same Apple Account</strong>.</li>
-          <li><em>Settings &rsaquo; [your name] &rsaquo; iCloud &rsaquo; iCloud Drive</em> is on.</li>
-          <li>Deckhand is enabled in the list of apps using iCloud.</li>
-          <li>Both devices have a working network connection.</li>
+          <li>Both devices are signed in to the <strong>same Deckhand account</strong> (same Apple, Google, or email sign-in).</li>
+          <li>Both devices have an active internet connection.</li>
+          <li>In <em>Settings / Preferences &rsaquo; Account &amp; Cloud</em>, Cloud Sync shows <em>Up to date</em> (you can also tap <em>Sync Now</em>).</li>
         </ul>
-        <p>
-          The first sync after installing on a new device can take a few minutes,
-          and iCloud sometimes waits for the device to be charging or on Wi-Fi.
-          If it still hasn't moved after a while, email me.
-        </p>
       </div>
     </details>
 
@@ -96,10 +92,11 @@
       <summary>Does it work offline?</summary>
       <div class="answer">
         <p>
-          Yes. Your library, decks and wishlist are stored on the device, so
-          everything you've already added works with no connection. You need
-          network access to search for new cards, load card images you haven't
-          seen before, and refresh prices.
+          Deckhand is a cloud-based service and requires an internet connection
+          to sign in, sync across devices, browse friends' libraries, comment on
+          Discovery decks, and play in Cloud Live Counter rooms. Recently synced
+          cards and decks remain cached locally on your signed-in device so the
+          app stays fast when your signal drops briefly.
         </p>
       </div>
     </details>
@@ -108,12 +105,12 @@
       <summary>Where do the card data and prices come from?</summary>
       <div class="answer">
         <p>
-          Card text, images, legality and prices come from
-          <a href="https://scryfall.com" rel="noopener">Scryfall</a>, with some
-          set data from <a href="https://mtgjson.com" rel="noopener">MTGJSON</a>.
-          Prices are Scryfall's market figures and are a guide, not an appraisal —
-          what a card actually sells for depends on condition, printing and
-          where you're selling it.
+          Deckhand checks its own shared Firebase card database first and falls
+          back to <a href="https://scryfall.com" rel="noopener">Scryfall</a>
+          whenever a card is not yet cached or needs a price/legality refresh,
+          with supplementary set data from
+          <a href="https://mtgjson.com" rel="noopener">MTGJSON</a>. Prices are
+          market figures and are a guide, not an appraisal.
         </p>
       </div>
     </details>
@@ -138,11 +135,10 @@
       <summary>A card shows the wrong price, or a price that looks stale.</summary>
       <div class="answer">
         <p>
-          Prices are refreshed in batches rather than on every launch, so a card
-          you just added can briefly show an older figure. The app also re-verifies
-          the whole library periodically. If a price is still wrong after a day or
-          two, it's most likely wrong at the source — check the card on Scryfall,
-          and tell me if the app disagrees with it.
+          Cached cards in Deckhand's cloud card catalog refresh automatically
+          from Scryfall when stale. You can also trigger a manual library price
+          refresh from Settings. If a price disagrees with Scryfall itself, let
+          us know via the bug form below.
         </p>
       </div>
     </details>
@@ -160,13 +156,13 @@
     </details>
 
     <details>
-      <summary>Can I get my data out?</summary>
+      <summary>Can I export my data or delete my account?</summary>
       <div class="answer">
         <p>
-          Yes, and without asking me. The library exports to CSV or JSON, and decks
-          export as plain-text decklists or JSON, so nothing is locked in. Deleting
-          the app removes the local copy; to remove the synced copy as well, delete
-          the app's data from iCloud in your Apple Account settings.
+          Yes, at any time. Export your library to CSV or JSON and your decks as
+          plain-text decklists from Settings. To permanently delete your account
+          and all cloud data, open <em>Settings / Preferences &rsaquo; Account
+          &amp; Cloud &rsaquo; Delete Deckhand Account &amp; Cloud Data</em>.
         </p>
       </div>
     </details>
@@ -189,18 +185,14 @@
     </details>
 
     <details>
-      <summary>Nearby Trade can't find the other person.</summary>
+      <summary>How do Friends, Library Browsing, and Cloud Trades work?</summary>
       <div class="answer">
-        <p>Nearby Trade connects two devices directly over the local network. Check that:</p>
-        <ul>
-          <li>Both devices are on the <strong>same Wi-Fi network</strong> (guest networks often block devices from seeing each other).</li>
-          <li>Deckhand is allowed to use the local network: <em>Settings &rsaquo; Privacy &amp; Security &rsaquo; Local Network &rsaquo; Deckhand</em>.</li>
-          <li>Both people have Nearby Trade open at the same time.</li>
-        </ul>
         <p>
-          When the devices find each other, both screens show a six-digit code. Only
-          continue if the codes match &mdash; that's what guarantees you're connected
-          to the person in front of you.
+          Search for friends by their <code>@handle</code> in <strong>Discover</strong>
+          or <strong>Friends &amp; Trades</strong> and follow them. Depending on
+          their library visibility setting (<em>Followers</em> or <em>Public</em>),
+          you can browse their cards anytime and send a trade request — across
+          iPhone, iPad, Mac, and Android. Private purchase prices are never shared.
         </p>
       </div>
     </details>
