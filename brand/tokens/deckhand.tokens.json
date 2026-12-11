@@ -1,0 +1,272 @@
+{
+  "$description": "Deckhand design tokens. Source: tokens.py in the brand kit. Edit there, then regenerate.",
+  "palette": {
+    "midnight": {
+      "50": "#EEF0FA",
+      "100": "#DCE0F4",
+      "200": "#B7BEE6",
+      "300": "#8E98CF",
+      "400": "#6874B3",
+      "500": "#4B5596",
+      "600": "#3A437C",
+      "700": "#2C3263",
+      "800": "#1C2149",
+      "900": "#131738",
+      "950": "#0C102B"
+    },
+    "aether": {
+      "50": "#E9FDFA",
+      "100": "#CFFAF4",
+      "200": "#A6F7ED",
+      "300": "#78E6E1",
+      "400": "#52D9D6",
+      "500": "#20BCC5",
+      "600": "#0E9AA5",
+      "700": "#097F8C",
+      "800": "#07626D",
+      "900": "#05444D"
+    },
+    "ink": {
+      "0": "#FFFFFF",
+      "50": "#F6F7FB",
+      "100": "#EEF0F7",
+      "200": "#D8DBE8",
+      "300": "#B3B8CF",
+      "400": "#8C92B0",
+      "500": "#62688A",
+      "600": "#4A5070",
+      "700": "#2A2F4A",
+      "800": "#1C2036",
+      "850": "#141729",
+      "900": "#0F1222",
+      "950": "#0B0D1A"
+    },
+    "ember": {
+      "300": "#F6BE7E",
+      "400": "#F0A04B",
+      "600": "#C26A1C",
+      "700": "#9A5114"
+    }
+  },
+  "roles": {
+    "background": {
+      "light": "#F6F7FB",
+      "dark": "#0B0D1A",
+      "lightRef": "ink.50",
+      "darkRef": "ink.950"
+    },
+    "surface": {
+      "light": "#FFFFFF",
+      "dark": "#141729",
+      "lightRef": "ink.0",
+      "darkRef": "ink.850"
+    },
+    "surfaceRaised": {
+      "light": "#EEF0F7",
+      "dark": "#1C2036",
+      "lightRef": "ink.100",
+      "darkRef": "ink.800"
+    },
+    "border": {
+      "light": "#D8DBE8",
+      "dark": "#2A2F4A",
+      "lightRef": "ink.200",
+      "darkRef": "ink.700"
+    },
+    "textPrimary": {
+      "light": "#0C102B",
+      "dark": "#EEF0F7",
+      "lightRef": "midnight.950",
+      "darkRef": "ink.100"
+    },
+    "textSecondary": {
+      "light": "#4A5070",
+      "dark": "#B3B8CF",
+      "lightRef": "ink.600",
+      "darkRef": "ink.300"
+    },
+    "textTertiary": {
+      "light": "#62688A",
+      "dark": "#8C92B0",
+      "lightRef": "ink.500",
+      "darkRef": "ink.400"
+    },
+    "accent": {
+      "light": "#097F8C",
+      "dark": "#52D9D6",
+      "lightRef": "aether.700",
+      "darkRef": "aether.400"
+    },
+    "onAccent": {
+      "light": "#FFFFFF",
+      "dark": "#0C102B",
+      "lightRef": "ink.0",
+      "darkRef": "midnight.950"
+    },
+    "accentContainer": {
+      "light": "#CFFAF4",
+      "dark": "#05444D",
+      "lightRef": "aether.100",
+      "darkRef": "aether.900"
+    },
+    "onAccentContainer": {
+      "light": "#05444D",
+      "dark": "#CFFAF4",
+      "lightRef": "aether.900",
+      "darkRef": "aether.100"
+    },
+    "brandField": {
+      "light": "#2C3263",
+      "dark": "#0C102B",
+      "lightRef": "midnight.700",
+      "darkRef": "midnight.950"
+    },
+    "signal": {
+      "light": "#9A5114",
+      "dark": "#F0A04B",
+      "lightRef": "ember.700",
+      "darkRef": "ember.400"
+    }
+  },
+  "mark": {
+    "aether": {
+      "pages": "#45D7D0",
+      "needle": "#A6F7ED"
+    },
+    "common": {
+      "pages": "#ACB7C8",
+      "needle": "#E6ECF4"
+    },
+    "rare": {
+      "pages": "#D5AA48",
+      "needle": "#F7DA8F"
+    },
+    "mythic": {
+      "pages": "#EE783B",
+      "needle": "#FFC48A"
+    }
+  },
+  "mana": {
+    "W": "#F5E8B8",
+    "U": "#85BDDB",
+    "B": "#A8A196",
+    "R": "#DE573D",
+    "G": "#7AAD7A",
+    "C": "#C7C7B8"
+  },
+  "rarity": {
+    "common": "#9AA0B4",
+    "uncommon": "#B9C7D6",
+    "rare": "#D5AA48",
+    "mythic": "#EE783B"
+  },
+  "type": {
+    "display": {
+      "size": 34,
+      "lineHeight": 40,
+      "weight": 700,
+      "tracking": -0.4,
+      "apple": "largeTitle",
+      "material3": "headlineLarge"
+    },
+    "title1": {
+      "size": 28,
+      "lineHeight": 34,
+      "weight": 600,
+      "tracking": -0.3,
+      "apple": "title",
+      "material3": "headlineMedium"
+    },
+    "title2": {
+      "size": 22,
+      "lineHeight": 28,
+      "weight": 600,
+      "tracking": -0.2,
+      "apple": "title2",
+      "material3": "titleLarge"
+    },
+    "title3": {
+      "size": 20,
+      "lineHeight": 25,
+      "weight": 600,
+      "tracking": -0.1,
+      "apple": "title3",
+      "material3": "titleLarge"
+    },
+    "headline": {
+      "size": 17,
+      "lineHeight": 22,
+      "weight": 600,
+      "tracking": 0,
+      "apple": "headline",
+      "material3": "titleMedium"
+    },
+    "body": {
+      "size": 17,
+      "lineHeight": 22,
+      "weight": 400,
+      "tracking": 0,
+      "apple": "body",
+      "material3": "bodyLarge"
+    },
+    "callout": {
+      "size": 16,
+      "lineHeight": 21,
+      "weight": 400,
+      "tracking": 0,
+      "apple": "callout",
+      "material3": "bodyLarge"
+    },
+    "subhead": {
+      "size": 15,
+      "lineHeight": 20,
+      "weight": 400,
+      "tracking": 0,
+      "apple": "subheadline",
+      "material3": "bodyMedium"
+    },
+    "footnote": {
+      "size": 13,
+      "lineHeight": 18,
+      "weight": 400,
+      "tracking": 0,
+      "apple": "footnote",
+      "material3": "bodySmall"
+    },
+    "caption": {
+      "size": 12,
+      "lineHeight": 16,
+      "weight": 500,
+      "tracking": 0.1,
+      "apple": "caption",
+      "material3": "labelMedium"
+    }
+  },
+  "space": {
+    "xxs": 2,
+    "xs": 4,
+    "s": 8,
+    "m": 12,
+    "l": 16,
+    "xl": 24,
+    "xxl": 32,
+    "xxxl": 48
+  },
+  "radius": {
+    "xs": 4,
+    "s": 8,
+    "m": 12,
+    "l": 16,
+    "xl": 24,
+    "full": 999
+  },
+  "card": {
+    "aspect": "63/88",
+    "cornerRatio": 0.045
+  },
+  "motionMs": {
+    "fast": 150,
+    "base": 250,
+    "slow": 400
+  }
+}

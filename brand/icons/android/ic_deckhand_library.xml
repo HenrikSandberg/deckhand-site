@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deckhand glyph, generated from the brand kit. Tint with Icon(tint = …). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:pathData="M19.0,16.0h11.0a6.0,6.0 0 0 1 6.0,6.0v56.0a6.0,6.0 0 0 1 -6.0,6.0h-11.0a6.0,6.0 0 0 1 -6.0,-6.0v-56.0a6.0,6.0 0 0 1 6.0,-6.0z" android:strokeColor="#FF000000" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M44.0,12.0h13.0a6.0,6.0 0 0 1 6.0,6.0v60.0a6.0,6.0 0 0 1 -6.0,6.0h-13.0a6.0,6.0 0 0 1 -6.0,-6.0v-60.0a6.0,6.0 0 0 1 6.0,-6.0z" android:strokeColor="#FF000000" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="m66 20 15-3a6 6 0 0 1 7 5l8 54a6 6 0 0 1-5 7l-20 3a6 6 0 0 1-7-5" android:strokeColor="#FF000000" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M20 30h9M45 27h11M72 32l10-2" android:strokeColor="#FF000000" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M50 45c.8 5.8 4.6 9.6 10.5 10.5C54.6 56.4 50.8 60.2 50 66c-.8-5.8-4.6-9.6-10.5-10.5C45.4 54.6 49.2 50.8 50 45Z" android:fillColor="#FF000000" />
+</vector>
