@@ -1,0 +1,58 @@
+{
+  "$comment": "Source of truth for the What's new page and the version badges. Newest release first. 'baseline' is the app commit each platform's latest entry was written from; the release routine reads changes after it.",
+  "baseline": {
+    "ios": { "version": "2.0", "commit": "fdf0b7de833152c5927852ada531aa513dc90601" },
+    "android": { "version": "2.0.3", "commit": "3fc8b37ac9eea0df4763d7a2dde7f737412721de" }
+  },
+  "releases": [
+    {
+      "platform": "android",
+      "version": "2.0.3",
+      "date": "2026-12-12",
+      "highlights": [
+        "Cards no longer disappear from decks after syncing."
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "2.0.2",
+      "date": "2026-12-11",
+      "highlights": [
+        "Creating decks and saving cards to your library works reliably again."
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "2.0.1",
+      "date": "2026-12-11",
+      "highlights": [
+        "Card images load again.",
+        "A reworked life tracker.",
+        "Search in Library and Wishlist.",
+        "Prices in Norwegian kroner (NOK)."
+      ]
+    },
+    {
+      "platform": "ios",
+      "version": "2.0",
+      "date": "2026-12-11",
+      "highlights": [
+        "Deckhand Cloud: sign in with Apple, Google or email and keep your library, decks and wishlist in sync across iPhone, iPad, Mac and Android.",
+        "Pick a @handle, follow friends, browse their binders and send trade requests.",
+        "Share decks with friends or in Discovery, and get comments on your builds.",
+        "Cloud Live Counter rooms you can join from any device with a six-letter code.",
+        "Scan a whole binder page at once."
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "2.0.0",
+      "date": "2026-12-11",
+      "highlights": [
+        "Deckhand Cloud on Android: the same account, library, decks and friends as on iPhone, iPad and Mac.",
+        "Social features, Discovery and Cloud Live Counter rooms.",
+        "Scan a whole binder page at once."
+      ]
+    }
+  ]
+}
