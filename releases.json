@@ -1,10 +1,43 @@
 {
   "$comment": "Source of truth for the What's new page and the version badges. Newest release first. 'baseline' is the app commit each platform's latest entry was written from; the release routine reads changes after it.",
   "baseline": {
-    "ios": { "version": "2.0", "commit": "fdf0b7de833152c5927852ada531aa513dc90601" },
-    "android": { "version": "2.0.3", "commit": "3fc8b37ac9eea0df4763d7a2dde7f737412721de" }
+    "ios": {
+      "version": "2.1",
+      "commit": "e428edb3f0e0a7d4b3ca944a1db19f1416d7210e"
+    },
+    "android": {
+      "version": "2.1.0",
+      "commit": "106596d3db94c89d69d5f46e7310c3956c70b3f1"
+    }
   },
   "releases": [
+    {
+      "platform": "ios",
+      "version": "2.1",
+      "date": "2026-12-15",
+      "highlights": [
+        "A new Feed with your friends' games, reactions and new sets.",
+        "Samling: your decks on a shelf above your cards, with new deck boxes.",
+        "Games: log games with friends, confirm results and see your rating per format.",
+        "Events: run Swiss, pod or round-robin nights with pairings, standings and a round clock in a Live Activity.",
+        "Trade replaces Wishlist: offers and counter-offers, trade suggestions from all your friends, and chat in each trade.",
+        "Push notifications when a trade needs your answer."
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "2.1.0",
+      "date": "2026-12-15",
+      "highlights": [
+        "A new Feed with your friends' games, reactions and new sets.",
+        "Samling: your decks on a shelf above your cards, with new deck boxes.",
+        "Games: log games with friends, confirm results and see your rating per format.",
+        "Events: run Swiss, pod or round-robin nights with pairings, standings and a round clock as a Live Update.",
+        "Trade replaces Wishlist: offers and counter-offers, trade suggestions from all your friends, and chat in each trade.",
+        "Price alerts: get notified when a card hits your price.",
+        "Push notifications when a trade needs your answer, plus a collection value widget and shortcuts."
+      ]
+    },
     {
       "platform": "android",
       "version": "2.0.3",
