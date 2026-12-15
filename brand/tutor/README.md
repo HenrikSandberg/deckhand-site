@@ -47,3 +47,13 @@ The status line under the animation always shows the real server step ("Fant 312
 - Reduce Motion: film frozen (time 0), needle still, cards fade instead of fly. Status and progress stay.
 - Reduce Transparency / Increase Contrast: no edge glow; a flat 2 pt aether ring instead of film.
 - The demo's card faces are placeholders. The apps use real card images from Scryfall.
+
+## v2: the source of magic (Henrik, 2026-12-15)
+
+Henrik found v1 too flat. In v2 Tutor is glass and light instead of a solid film. The look takes its cues from the Siri AI glass, spells in the Harry Potter films, and starling murmurations.
+
+- **The symbol** (`svg/tutor-symbol.svg`, `-outline.svg`, `-film.svg`) is a four-point spark. Its lower ray is longer, like the compass needle in the Deckhand mark, and it has a round eye in the middle. The small spark at the top right follows the icon grammar. The outline is a polar superellipse: `r(θ) = (|cosθ/0.7|^0.62 + |sinθ/b|^0.62)^(-1/0.62)`, where b is 1.18 for the lower half and 1 for the upper half, and the eye has radius 0.2. The shaders build the same shape.
+- **The source** sits in the middle of the screen, because not every phone has a Dynamic Island. At rest it is the symbol in clear glass. While Tutor works it melts into a breathing orb that bubbles droplets. When Tutor is done, everything pulls back into the symbol. The glass refracts whatever is behind it, splits the light into red, green and blue at the rim, and has a rainbow rim and a caustic. `solid` fades it from the v1 film to fully clear when Tutor opens.
+- **The flock** is about 1 500 to 4 000 light particles with trails. It cycles through five abstract formations, and each particle has a small delay so the shape ripples like starlings. When the cards are found, the flock forms a card, bursts into sparks, and settles back into the outline of the symbol.
+- **Code:** `shaders/tutor_lens.agsl` (Android RenderEffect, API 33+) and `tutorLens` in `shaders/TutorFilm.metal` (SwiftUI `layerEffect`). `v2/index.html` is the live demo in WebGL2. Below API 33, Android draws a glowing ring instead of glass. With Reduce Motion, the flock stands still and only the glass glows.
+- **Rules:** never put the glass over card art. On iOS, interactive content sits above the effect, because shader effects can't draw platform views.
