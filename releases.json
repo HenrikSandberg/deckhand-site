@@ -3,37 +3,43 @@
   "baseline": {
     "ios": {
       "version": "2.1",
-      "commit": "e428edb3f0e0a7d4b3ca944a1db19f1416d7210e"
+      "commit": "5eb9b27dad2aeea01b27411d67d9177568b9336a"
     },
     "android": {
       "version": "2.1.0",
-      "commit": "106596d3db94c89d69d5f46e7310c3956c70b3f1"
+      "commit": "32a68e30d3c0925c2d97795591332b2fb8d68fe0"
     }
   },
   "releases": [
     {
       "platform": "ios",
       "version": "2.1",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "highlights": [
         "A new Feed with your friends' games, reactions and new sets.",
         "Samling: your decks on a shelf above your cards, with new deck boxes.",
         "Games: log games with friends, confirm results and see your rating per format.",
         "Events: run Swiss, pod or round-robin nights with pairings, standings and a round clock in a Live Activity.",
         "Trade replaces Wishlist: offers and counter-offers, trade suggestions from all your friends, and chat in each trade.",
+        "Tutor, the AI deckbuilder: pick a commander and a strategy, and get a full Commander deck built from your own cards first.",
+        "On a wishlist card, see which friends own it, which printing, and whether it is in a deck.",
+        "A new app icon.",
         "Push notifications when a trade needs your answer."
       ]
     },
     {
       "platform": "android",
       "version": "2.1.0",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "highlights": [
         "A new Feed with your friends' games, reactions and new sets.",
         "Samling: your decks on a shelf above your cards, with new deck boxes.",
         "Games: log games with friends, confirm results and see your rating per format.",
         "Events: run Swiss, pod or round-robin nights with pairings, standings and a round clock as a Live Update.",
         "Trade replaces Wishlist: offers and counter-offers, trade suggestions from all your friends, and chat in each trade.",
+        "Tutor, the AI deckbuilder: pick a commander and a strategy, and get a full Commander deck built from your own cards first.",
+        "On a wishlist card, see which friends own it, which printing, and whether it is in a deck.",
+        "A new app icon.",
         "Price alerts: get notified when a card hits your price.",
         "Push notifications when a trade needs your answer, plus a collection value widget and shortcuts."
       ]
