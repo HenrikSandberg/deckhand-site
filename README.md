@@ -13,6 +13,7 @@ the website.
 ```text
 index.html      Landing page — hero, screenshots, feature list
 guide.html      User guide — how every part of the app works
+releases.html   What's new — release notes, rendered from releases.json
 support.html    FAQ and the bug-report form   (App Store "Support URL")
 privacy.html    Privacy policy                (App Store "Privacy Policy URL")
 css/style.css   All styling, no framework or build step
@@ -36,6 +37,22 @@ Cloudflare Turnstile, a honeypot field, and 5 reports per IP per hour.
 Setup, secrets and deployment are in [`worker/README.md`](worker/README.md).
 The Worker must be deployed and its two secrets set before the form works;
 until then it answers with a "couldn't reach the server" message.
+
+## Releases and "What's new"
+
+`releases.json` is the single source for the What's new page
+(`releases.html`) and the version badges on the home page and the guide
+(`js/releases.js` fills any `data-latest="ios"` or `data-latest="android"`
+element). Newest release first.
+
+A daily Claude routine compares `MARKETING_VERSION` in the Apple repository and
+`versionName` in the Android repository with `baseline` in `releases.json`. When
+either changes, it writes user-facing highlights from the changes since the
+baseline commit, updates `baseline`, and opens a pull request here. Nothing is
+published until that pull request is merged.
+
+To add a release by hand, add an entry at the top of `releases` and update
+`baseline` to the app commit you wrote it from.
 
 ## Editing
 

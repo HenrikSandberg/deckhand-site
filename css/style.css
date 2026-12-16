@@ -486,3 +486,16 @@ footer {
   .row { grid-template-columns: 1fr; }
   .toc { columns: 1; }
 }
+
+/* ---------- What's new ---------- */
+.latest-versions { color: var(--text-faint); font-size: 14px; margin-top: 14px; }
+.latest-versions a { color: var(--text-dim); }
+.release { border-top: 1px solid var(--border); padding: 22px 0 8px; }
+.release-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.page .release-version { margin: 0; font-size: 20px; }
+.release-date { color: var(--text-faint); font-size: 14px; }
+.release-platform {
+  font-size: 12px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-dim);
+}
+.release ul { margin-top: 10px; }
