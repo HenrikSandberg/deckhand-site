@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutor-assets</title>
+<meta name="claude:search" content="Visuelle assets og venteanimasjon for Tutor, en AI-deckbygger i en Magic-app. En 3D-kompassnål snurrer over en skimrende oljesølflate mens kort blas og stiger opp, med glødende kant og statuslinje. Siden har knapper for tilstandene hviler, leter, fant og usikker, og en oversikt over SVG-ikoner, shadere og 3D-modell.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{color-scheme:dark;--bg:#0c102b;--bg2:#151a3d;--bg3:#1d2350;--ink:#eef0ff;--mut:#a9aed6;--line:#2f3670;--teal:#52d9d6;--ice:#a6f7ed;--vio:#8a7cf6;--mag:#e05bd0;--amb:#f2b65a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:18px;line-height:1.25}
+p{margin:0 0 1em;max-width:70ch}a{color:var(--ice)}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.mut{color:var(--mut)}.small{font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.stagewrap{position:relative;border-radius:36px;padding:3px;aspect-ratio:4/5;max-height:78vh;width:100%;margin-inline:auto;max-width:560px}
+.edge{position:absolute;inset:0;border-radius:36px;background:conic-gradient(from var(--a),#52d9d6,#a6f7ed,#8a7cf6,#e05bd0,#f2b65a,#52d9d6);opacity:0;transition:opacity .4s;animation:rot 4s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:3px}
+.edge.halo{inset:-14px;border-radius:48px;padding:16px;opacity:0;-webkit-mask:radial-gradient(farthest-side,transparent 86%,#000 94%,transparent 100%);mask:radial-gradient(farthest-side,transparent 86%,#000 94%,transparent 100%)}
+.stagewrap.glow .edge{opacity:1}.stagewrap.glow .edge.halo{opacity:.55}
+@keyframes rot{to{--a:360deg}}
+.stage{position:relative;height:100%;border-radius:33px;overflow:hidden;background:radial-gradient(120% 80% at 50% 35%,#2c3263,#0c102b 70%)}
+canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 20px;background:linear-gradient(transparent,#0c102bee 40%)}
+.status{font:600 17px/1.35 "Inter Tight",Inter,sans-serif;min-height:2.7em;transition:opacity .25s}
+.sub{font-size:14px;color:var(--mut);min-height:1.5em}
+.bar{height:6px;border-radius:3px;background:#ffffff1a;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#52d9d6,#a6f7ed,#8a7cf6,#e05bd0,#f2b65a);transition:width .5s}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--bg3);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}
+button[aria-pressed=true]{background:#52d9d622;border-color:var(--teal);color:var(--ice)}
+button.play{background:linear-gradient(100deg,#a6f7ed,#52d9d6 40%,#b6a8ff 75%,#f6b7e9);color:#071224;border:0;font-weight:600}
+button:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.legend{display:grid;gap:10px;margin-top:6px}
+.legend div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;font-size:15px}
+.legend b{color:var(--ice)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.asset{background:var(--bg3);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.prev{height:120px;border-radius:12px;background:#0c102b;display:grid;place-items:center;color:var(--ice);overflow:hidden}
+.prev img{max-height:96px;max-width:90%}
+.asset code{font-size:13px;background:#ffffff12;padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.asset p{font-size:14px;margin:0;color:#cfd3f3}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:14px}
+code{font-size:14px;background:#ffffff12;padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.sw{display:flex;gap:0;border-radius:12px;overflow:hidden;height:40px;margin:10px 0}
+.sw i{flex:1}
+@media(prefers-reduced-motion:reduce){.edge{animation:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band">
+<div class="in top">
+<div>
+<p class="mut small">Deckhand brand kit · Tutor</p>
+<h1>Tutor leter i biblioteket ditt</h1>
+<p>Venteanimasjonen er en kompassnål fra Deckhand-merket som snurrer over en oljehinne, mens kortene blas rundt den. Hver gang Tutor finner et nøkkelkort, stiger kortet opp og snur seg. Kanten gløder mens Tutor jobber, og statuslinjen viser hva som faktisk skjer på serveren, så ventetiden føles som arbeid.</p>
+<div class="ctl" role="group" aria-label="Tilstand">
+<button class="play" id="play">Spill av et helt bygg</button>
+<button id="s-rest" aria-pressed="true">Hviler</button>
+<button id="s-searching" aria-pressed="false">Leter</button>
+<button id="s-found" aria-pressed="false">Fant</button>
+<button id="s-uncertain" aria-pressed="false">Usikker</button>
+</div>
+<div class="legend">
+<div><b>Hviler</b><span>Nålen peker sakte rundt og hinnen beveger seg knapt. Brukes på Tutor-knapper og i paywallen.</span></div>
+<div><b>Leter</b><span>Nålen snurrer, kortene går i bane og kanten gløder. Vises så lenge bygget pågår.</span></div>
+<div><b>Fant</b><span>Hinnen pulser, et kort stiger opp og snur seg, og telefonen gir et lett haptisk klikk.</span></div>
+<div><b>Usikker</b><span>Hinnen blir matt og rav. Tutor trenger et svar fra deg eller mangler data.</span></div>
+</div>
+</div>
+<div class="stagewrap" id="wrap">
+<div class="edge halo" aria-hidden="true"></div><div class="edge" aria-hidden="true"></div>
+<div class="stage">
+<canvas id="gl" aria-label="Animasjon: kompassnål over skimrende oljehinne med kort i bane"></canvas>
+<div class="hud" aria-live="polite"><div class="status" id="status">Tutor er klar</div><div class="sub" id="sub">Vorinclex, Monstrous Raider · Gift ganger to · Bracket 3</div><div class="bar"><i id="prog"></i></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="in">
+<h2>Assets</h2>
+<p>Alt ligger i <code>brand/tutor/</code> i brand-kittet. Fargene kommer fra <code>tutor.tokens.json</code>, og de tre shaderne har samme matematikk, så hinnen ser lik ut på iOS, Android og web.</p>
+<div class="sw" aria-label="Film-rampen"><i style="background:#52d9d6"></i><i style="background:#a6f7ed"></i><i style="background:#8a7cf6"></i><i style="background:#e05bd0"></i><i style="background:#f2b65a"></i></div>
+<div class="grid">
+<div class="asset"><div class="prev"><img src="svg/deckhand-tutor.svg" alt="Tutor-ikon i linjestil" style="height:80px;filter:none;color:#a6f7ed"></div><h3>Tutor-ikon</h3><code>svg/deckhand-tutor.svg</code><p>Samme grammatikk som de andre Deckhand-ikonene: 5,5 strek, runde ender og én gnist. Bruker <code>currentColor</code>.</p></div>
+<div class="asset"><div class="prev"><img src="svg/deckhand-tutor-film.svg" alt="Tutor-ikon med fargeskiftende strek" style="height:80px"></div><h3>Tutor-ikon, film</h3><code>svg/deckhand-tutor-film.svg</code><p>Med fargeskiftet i streken. Brukes på knappen «Bygg med Tutor» og i fanen.</p></div>
+<div class="asset"><div class="prev"><img src="svg/tutor-needle-hero.svg" alt="Stor kompassnål med fargeskift i en ring" style="height:104px"></div><h3>Hero-nål</h3><code>svg/tutor-needle-hero.svg</code><p>Nålen fra merket fylt med film. Til paywall, onboarding og som reserve når 3D ikke er tilgjengelig.</p></div>
+<div class="asset"><div class="prev" id="glbprev">3D</div><h3>3D-nål og ring</h3><code>3d/tutor-needle.glb</code><p>Fasettert nål og tynn ring som egne noder. Fungerer i SceneView på Android. På iOS konverteres den til USDZ med Reality Converter.</p></div>
+<div class="asset"><div class="prev">Metal</div><h3>Oljesøl for SwiftUI</h3><code>shaders/TutorFilm.metal</code><p>En <code>[[stitchable]]</code> <code>colorEffect</code> som fyller hvilken som helst form, enten en kant, en ring eller en knapp.</p></div>
+<div class="asset"><div class="prev">AGSL</div><h3>Oljesøl for Compose</h3><code>shaders/tutor_film.agsl</code><p>Til <code>RuntimeShader</code> og <code>ShaderBrush</code> på Android 13+. Under det brukes en roterende <code>sweepGradient</code> med de samme fem fargene.</p></div>
+<div class="asset"><div class="prev">GLSL</div><h3>Oljesøl for web</h3><code>shaders/tutor-film.frag.glsl</code><p>Brukes av denne siden og av en fremtidig webversjon.</p></div>
+<div class="asset"><div class="prev">JSON</div><h3>Tokens og tilstander</h3><code>tutor.tokens.json</code><p>Fargestopp, glød, uniform-verdier per tilstand, tider og hva som skjer med tilgjengelighetsvalg.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<h2>Slik bygges animasjonen i appene</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Lag</th><th>iOS / iPadOS / macOS</th><th>Android</th></tr></thead>
+<tbody>
+<tr><td>Oljehinnen</td><td><code>TimelineView(.animation)</code> og en form med <code>.colorEffect(ShaderLibrary.tutorFilm(…))</code></td><td><code>withFrameNanos</code> driver <code>uTime</code>, og <code>ShaderBrush(RuntimeShader)</code> tegnes i <code>drawBehind</code></td></tr>
+<tr><td>Nålen</td><td><code>RealityView</code> med USDZ og et <code>ShaderGraphMaterial</code> fra Reality Composer Pro. Reserve: hero-SVG med <code>rotation3DEffect</code></td><td>SceneView (Filament) laster <code>.glb</code> direkte. Reserve: hero-SVG med <code>graphicsLayer { rotationY }</code></td></tr>
+<tr><td>Kort i bane</td><td>SwiftUI-kort med <code>rotation3DEffect</code> og <code>matchedGeometryEffect</code> når et kort stiger opp i listen</td><td>Compose <code>graphicsLayer</code> med <code>cameraDistance</code> og <code>SharedTransitionLayout</code></td></tr>
+<tr><td>Kantglød</td><td>Avrundet rektangel langs skjermkanten med film-shaderen, blur og <code>.blendMode(.plusLighter)</code></td><td>Samme ramme i AGSL med <code>RenderEffect.createBlurEffect</code></td></tr>
+<tr><td>Fant</td><td><code>.sensoryFeedback(.impact(weight: .light), trigger:)</code></td><td><code>HapticFeedbackConstants.CONFIRM</code></td></tr>
+<tr><td>Lukket app</td><td>Live Activity med hero-nålen og fremdrift</td><td>Live Update-varsel med fremdrift</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small mut" style="margin-top:14px">Med Reduser bevegelse fryses hinnen og nålen står stille, og kortene toner inn i stedet for å fly. Med Reduser gjennomsiktighet eller Økt kontrast blir gløden en flat kant i teal på 2 pt. Statuslinjen og fremdriften vises alltid. Kortflatene i demoen er plassholdere, og i appen brukes ekte kortbilder med gløden rundt kanten, aldri over kunsten.</p>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COMMON = `
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
+float fbm(vec2 p){float v=0.0,a=0.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+vec2(17.0,9.0);a*=0.5;}return v;}
+vec3 ramp(float k){vec3 c0=vec3(.322,.851,.839),c1=vec3(.651,.969,.929),c2=vec3(.541,.486,.965),c3=vec3(.878,.357,.816),c4=vec3(.949,.714,.353);
+float x=fract(k)*5.0;float f=smoothstep(0.0,1.0,fract(x));if(x<1.0)return mix(c0,c1,f);if(x<2.0)return mix(c1,c2,f);if(x<3.0)return mix(c2,c3,f);if(x<4.0)return mix(c3,c4,f);return mix(c4,c0,f);}
+uniform float uTime,uIntensity,uSpeed,uWarm,uPulse;
+vec3 grade(vec3 col,vec3 film){float g=dot(col,vec3(.299,.587,.114));col=mix(col,vec3(g)*vec3(1.15,.92,.62),uWarm*.7);col+=film*uPulse*.6;return clamp(col,0.0,1.0);}
+`;
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(34, 1, 0.01, 10);
+cam.position.set(0, 0.1, 0.56); cam.lookAt(0, -0.01, 0);
+const U = {uTime:{value:0}, uIntensity:{value:.35}, uSpeed:{value:.15}, uWarm:{value:0}, uPulse:{value:0}};
+
+// puddle: the film field, masked to a soft wobbling ellipse
+const puddle = new THREE.Mesh(new THREE.PlaneGeometry(.62,.62), new THREE.ShaderMaterial({
+  uniforms:U, transparent:true, depthWrite:false,
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:COMMON+`varying vec2 vUv;void main(){
+    vec2 p=vUv*1.6;float t=uTime*uSpeed;
+    vec2 q=vec2(fbm(p*1.6+vec2(0.0,t*.3)),fbm(p*1.6+vec2(5.2,1.3)-t*.25));
+    float r=fbm(p*1.6+2.0*q+vec2(t*.15,-t*.1));
+    float d=length(vUv-.5);float h=r+.35*d*1.6;vec3 film=ramp(h*1.6+t*.05);
+    float lum=smoothstep(.25,.85,r);vec3 mid=vec3(.047,.063,.169);
+    vec3 col=mix(mid,film,(.35+.65*lum)*clamp(uIntensity,0.0,1.0));col+=film*max(uIntensity-1.0,0.0)*.5;
+    col=grade(col,film);
+    float edge=.42+.05*(fbm(vUv*6.0+t*.4)-.5);float a=smoothstep(edge,edge-.16,d);
+    gl_FragColor=vec4(col,a*.95);}`
+}));
+puddle.rotation.x = -Math.PI/2; puddle.position.y = -0.125; scene.add(puddle);
+
+// needle material: film by facet normal and height, plus fresnel and a sharp highlight
+const needleMat = new THREE.ShaderMaterial({uniforms:U,
+  vertexShader:`varying vec3 vN,vV,vP;void main(){vec4 w=modelMatrix*vec4(position,1.0);vP=position;vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader:COMMON+`varying vec3 vN,vV,vP;void main(){
+    vec3 n=normalize(vN);float fr=pow(1.0-abs(dot(n,vV)),2.0);
+    float k=dot(n,vec3(.35,.8,.45))*.7+vP.y*6.0+uTime*uSpeed*.25;vec3 film=ramp(k);
+    vec3 col=film*(.45+.55*fr)*(.6+.4*clamp(uIntensity,0.0,1.4));
+    float sp=pow(max(dot(reflect(-vV,n),normalize(vec3(.4,.9,.6))),0.0),40.0);col+=vec3(sp)*.8;
+    gl_FragColor=vec4(grade(col,film),1.0);}`});
+const ringMat = new THREE.ShaderMaterial({uniforms:U, transparent:true,
+  vertexShader:`varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:COMMON+`varying vec3 vP;void main(){float a=atan(vP.z,vP.x)/6.2832;vec3 film=ramp(a+uTime*uSpeed*.3);gl_FragColor=vec4(grade(film*.9,film),.85);}`});
+
+const rig = new THREE.Group(); scene.add(rig);
+let needle = null, ring = null;
+new THREE.GLTFLoader().load('3d/tutor-needle.glb', g => {
+  g.scene.traverse(o => { if (o.isMesh) o.material = o.name === 'Ring' ? ringMat : needleMat; });
+  needle = g.scene.getObjectByName('Needle'); ring = g.scene.getObjectByName('Ring');
+  needle.scale.setScalar(1.15); ring.scale.setScalar(1.25); ring.position.y = -0.005;
+  rig.add(g.scene);
+  const p = document.getElementById('glbprev'); p.textContent = '3D-nålen vises i animasjonen over';
+});
+
+// cards: canvas textures (placeholder faces, never real art)
+function tex(draw){const c=document.createElement('canvas');c.width=252;c.height=352;const x=c.getContext('2d');draw(x);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+const back = tex(x=>{const g=x.createLinearGradient(0,0,0,352);g.addColorStop(0,'#2c3263');g.addColorStop(1,'#0c102b');rr(x,0,0,252,352,14);x.fillStyle=g;x.fill();
+  x.strokeStyle='#52d9d6';x.lineWidth=6;rr(x,10,10,232,332,10);x.stroke();
+  x.fillStyle='#a6f7ed';x.beginPath();const c=[126,176],s=44;x.moveTo(c[0],c[1]-s);x.quadraticCurveTo(c[0]+5,c[1]-5,c[0]+s,c[1]);x.quadraticCurveTo(c[0]+5,c[1]+5,c[0],c[1]+s);x.quadraticCurveTo(c[0]-5,c[1]+5,c[0]-s,c[1]);x.quadraticCurveTo(c[0]-5,c[1]-5,c[0],c[1]-s);x.fill();});
+const FOUND = [['Evolution Sage','Kreatur — Menneske Druide','Proliferate hver gang et land kommer inn'],['Bloated Contaminator','Kreatur — Phyrexian Beast','Toxic og proliferate når den gjør skade'],['Doubling Season','Fortryllelse','Dobler counters, også på planeswalkere'],['Glistener Elf','Kreatur — Phyrexian Elf Warrior','Infect for ett grønt mana']];
+const faces = FOUND.map(([n,t,r])=>tex(x=>{rr(x,0,0,252,352,14);x.fillStyle='#14251a';x.fill();x.strokeStyle='#6fbf5a';x.lineWidth=8;rr(x,8,8,236,336,10);x.stroke();
+  const g=x.createLinearGradient(0,40,0,190);g.addColorStop(0,'#2f6b2a');g.addColorStop(1,'#173a18');x.fillStyle=g;x.fillRect(20,52,212,140);
+  x.fillStyle='#eef0ff';x.font='600 20px Inter,sans-serif';x.fillText(n,20,40,212);x.font='14px Inter,sans-serif';x.fillStyle='#cfe6c8';x.fillText(t,20,214,212);
+  x.fillStyle='#dfe9dc';x.font='15px Inter,sans-serif';const w=r.split(' ');let line='',y=248;for(const s of w){const tl=line+s+' ';if(x.measureText(tl).width>210){x.fillText(line,20,y);line=s+' ';y+=22;}else line=tl;}x.fillText(line,20,y);
+  x.fillStyle='#a9aed6';x.font='12px Inter,sans-serif';x.fillText('Plassholder, ikke ekte kortbilde',20,334);}));
+const CW=.056, CH=.078, cards=[];
+for(let i=0;i<9;i++){const g=new THREE.Group();
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(CW,CH),new THREE.MeshBasicMaterial({map:back,transparent:true}));
+  const b=new THREE.Mesh(new THREE.PlaneGeometry(CW,CH),new THREE.MeshBasicMaterial({map:faces[i%faces.length],transparent:true}));b.rotation.y=Math.PI;
+  g.add(f,b);g.userData={i,face:b};scene.add(g);cards.push(g);}
+
+// state machine: tokens.json values, cross-faded over 400 ms
+const STATES={rest:{intensity:.35,speed:.15,warm:0,spin:.05,glow:false,orbit:.15},searching:{intensity:1,speed:.6,warm:0,spin:.8,glow:true,orbit:1},found:{intensity:1.4,speed:.3,warm:0,spin:0,glow:true,orbit:.35},uncertain:{intensity:.55,speed:.2,warm:.7,spin:.1,glow:false,orbit:.1}};
+let cur={...STATES.rest}, target=STATES.rest, state='rest', pulseT=-9, riser=null, riserT=0;
+const wrap=document.getElementById('wrap'), st=document.getElementById('status'), sub=document.getElementById('sub'), prog=document.getElementById('prog');
+function setState(s,fi){state=s;target=STATES[s];wrap.classList.toggle('glow',target.glow);
+  for(const k of Object.keys(STATES))document.getElementById('s-'+k).setAttribute('aria-pressed',k===s);
+  if(s==='found'){pulseT=performance.now();riser=fi==null?null:cards[fi];riserT=performance.now();}}
+function say(a,b,p){st.style.opacity=0;setTimeout(()=>{st.textContent=a;if(b!=null)sub.textContent=b;st.style.opacity=1;},120);if(p!=null)prog.style.width=p+'%';}
+for(const k of Object.keys(STATES))document.getElementById('s-'+k).addEventListener('click',()=>{stop();setState(k,k==='found'?2:null);
+  const txt={rest:['Tutor er klar',null,0],searching:['Leter i biblioteket ditt …',null,40],found:['Fant Doubling Season',null,60],uncertain:['Du eier få kort til bracket 4','Vil du tillate kjøp opp til 400 kr?',55]}[k];say(...txt);});
+
+const SEQ=[[0,'rest','Tutor er klar','Vorinclex, Monstrous Raider · Gift ganger to · Bracket 3',0],
+ [1400,'searching','Leser Vorinclex, Monstrous Raider','Dobler dine counters, halverer motstandernes',8],
+ [3000,'searching','Fant 312 kandidater i grønt','Rangert etter synergi, popularitet og kortene du eier',24],
+ [4700,'searching','Skjelett: 37 land, 10 ramp, 10 trekk, 9 fjerning','Bracket 3: maks 3 Game Changers, ingen tidlige to-korts komboer',38],
+ [6300,'found','Fant Evolution Sage','Du eier den. Ligger ikke i noe annet deck.',50,0],
+ [7600,'searching','Velger kort til «Gift ganger to»','Infect, toxic og proliferate',58],
+ [8900,'found','Fant Doubling Season','I Atraxa-decket ditt. Lån eller kjøp ca. 450 kr?',68,2],
+ [10200,'searching','Sjekker komboer og bracket','Commander Spellbook: ingen to-korts komboer funnet',84],
+ [11800,'found','Utkastet er klart: 100 kort','86 du eier, 9 fra andre deck, 5 å kjøpe for 310 kr',100,1],
+ [13800,'rest',null,null,null]];
+let timers=[];function stop(){timers.forEach(clearTimeout);timers=[];}
+document.getElementById('play').addEventListener('click',()=>{stop();for(const [t,s,a,b,p,fi] of SEQ)timers.push(setTimeout(()=>{setState(s,fi);if(a)say(a,b,p);},t));});
+
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(resize);ro.observe(canvas);
+let last=performance.now(), spinA=0, orbitA=0, t0=last;
+function frame(now){
+  const dt=Math.min((now-last)/1000,.05);last=now;const a=1-Math.exp(-dt/0.13);
+  for(const k of ['intensity','speed','warm','spin','orbit'])cur[k]+=(target[k]-cur[k])*a;
+  const time=RM?0:(now-t0)/1000;
+  U.uTime.value=time;U.uIntensity.value=cur.intensity;U.uSpeed.value=cur.speed;U.uWarm.value=cur.warm;
+  const pe=(now-pulseT)/520;U.uPulse.value=pe>=0&&pe<1?Math.sin(pe*Math.PI)*(1-pe):0;
+  if(!RM){spinA+=cur.spin*dt*Math.PI*2;orbitA+=cur.orbit*dt*1.4;}
+  if(needle){needle.rotation.y=spinA;needle.position.y=RM?0:Math.sin(time*1.3)*.006;ring.rotation.y=-spinA*.3;ring.rotation.x=Math.sin(time*.7)*.08;}
+  const R=.15;
+  cards.forEach((c,i)=>{const ang=orbitA+i/cards.length*Math.PI*2;
+    let x=Math.cos(ang)*R,z=Math.sin(ang)*R,y=-.02+Math.sin(ang*2+time)*.012,ry=-ang+Math.PI/2,ry2=0,sc=1;
+    if(c===riser){const k=Math.min((now-riserT)/650,1),e=1-(1-k)**3,fl=Math.min(Math.max((now-riserT-300)/380,0),1);
+      const hold=now-riserT>2200?Math.max(0,1-(now-riserT-2200)/500):1;
+      x*=1-e*hold;z=z*(1-e*hold)+.23*e*hold;y=y+(.045-y)*e*hold;ry=ry*(1-e*hold);ry2=Math.PI*fl*hold+(RM?0:0);sc=1+.3*e*hold;
+      if(hold===0)riser=null;}
+    c.position.set(x,y,z);c.rotation.set(0,ry+ry2,0);c.scale.setScalar(sc);c.userData.face.visible=c===riser;
+    c.visible=state!=='rest'||c===riser||cur.orbit>.2||i%3===0;});
+  renderer.render(scene,cam);requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

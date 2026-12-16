@@ -1,0 +1,115 @@
+// Tutor v2 lens for Android RenderEffect.createRuntimeShaderEffect(shader, "content") (API 33+).
+// Keep in step with tutorLens in TutorFilm.metal and v2/index.html.
+uniform shader content;
+uniform float2 uRes;
+uniform float uTime;
+uniform float uSolid;
+uniform float uOpen;
+uniform float uDrop;
+uniform float uGlow;
+uniform float uWarm;
+uniform float uPulse;
+uniform float2 uOrb;
+uniform float uPresence;
+uniform float uMorph;
+uniform float uSym;
+uniform float uScale;
+
+float h2(float2 p) { return fract(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+float n2(float2 p) { float2 i = floor(p); float2 f = fract(p); float2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h2(i), h2(i + float2(1, 0)), u.x), mix(h2(i + float2(0, 1)), h2(i + float2(1, 1)), u.x), u.y); }
+float fbm(float2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { v += a * n2(p); p = p * 2.03 + float2(17, 9); a *= 0.5; } return v; }
+half3 ramp(float k) {
+  half3 c0 = half3(0.322, 0.851, 0.839); half3 c1 = half3(0.651, 0.969, 0.929); half3 c2 = half3(0.541, 0.486, 0.965);
+  half3 c3 = half3(0.878, 0.357, 0.816); half3 c4 = half3(0.949, 0.714, 0.353);
+  float x = fract(k) * 5.0; half f = half(smoothstep(0.0, 1.0, fract(x)));
+  if (x < 1.0) return mix(c0, c1, f); if (x < 2.0) return mix(c1, c2, f); if (x < 3.0) return mix(c2, c3, f);
+  if (x < 4.0) return mix(c3, c4, f); return mix(c4, c0, f);
+}
+float sdRoundBox(float2 p, float2 b, float r) { float2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+float smin(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
+// Tutor-symbolet: firestrålet gnist med lengre nedre stråle (kompassnålen) og et rundt øye.
+// Samme polare superellipse som brand/tutor/v2/symbol/tutor-symbol.svg.
+float starR(float th) { float c = cos(th); float sn = sin(th); float b = sn > 0.0 ? 1.18 : 1.0;
+  return pow(pow(abs(c / 0.7), 0.62) + pow(abs(sn / b), 0.62), -1.0 / 0.62); }
+float sdSymbol(float2 p, float R) {
+  p /= R;
+  float d = 1e9; float sgn = 1.0;
+  float2 v0 = float2(starR(0.0), 0.0);
+  for (int i = 1; i <= 32; i++) {
+    float th = 6.2831853 * float(i) / 32.0;
+    float2 v1 = float2(cos(th), sin(th)) * starR(th);
+    float2 e = v1 - v0; float2 w = p - v0;
+    float2 b = w - e * clamp(dot(w, e) / dot(e, e), 0.0, 1.0);
+    d = min(d, dot(b, b));
+    bool c1 = p.y >= v0.y; bool c2 = p.y < v1.y; bool c3 = e.x * w.y > e.y * w.x;
+    if ((c1 && c2 && c3) || (!c1 && !c2 && !c3)) sgn = -sgn;
+    v0 = v1;
+  }
+  float star = sgn * sqrt(d) - 0.035;
+  float eye = 0.2 - length(p - float2(0.0, 0.04));
+  return max(star, eye) * R;
+}
+// Kilden: en flytende glasskule midt på skjermen; små dråper bobler av den mens Tutor jobber.
+float lensBlob(float2 p) {
+  float s = uScale;
+  float r0 = mix(34.0, 62.0, uOpen) * s * (1.0 + 0.04 * sin(uTime * 1.7)) * uPresence - (1.0 - uPresence) * 20.0 * s;
+  float wob = (fbm((p - uOrb) / (30.0 * s) + uTime * (0.25 + 0.35 * uGlow)) - 0.5) * (6.0 + 16.0 * uGlow) * s;
+  float d = length(p - uOrb) - r0 + wob;
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    float a = uTime * (0.35 + 0.12 * fi) + fi * 1.7;
+    float dist = (r0 + (18.0 + 26.0 * sin(uTime * 0.9 + fi * 2.3)) * s) * uDrop * uPresence;
+    float2 c = uOrb + float2(cos(a), sin(a) * 0.8) * dist;
+    d = smin(d, length(p - c) - (9.0 + 6.0 * fi) * s * uDrop * uPresence, 26.0 * s * uPresence + 0.001);
+  }
+  return d;
+}
+float lens(float2 p) {
+  float s = uScale;
+  float far = length(p - uOrb);
+  if (far > 175.0 * s) return far - 60.0 * s;
+  float sym = sdSymbol(p - uOrb, uSym * s) * uPresence + (1.0 - uPresence) * 40.0 * s;
+  if (uMorph <= 0.001) return sym;
+  return mix(sym, lensBlob(p), smoothstep(0.0, 1.0, uMorph));
+}
+half4 main(float2 px) {
+  float s = uScale;
+  half4 base = content.eval(px);
+  half3 col = base.rgb;
+  float d = lens(px);
+  float e = 1.5;
+  float2 n = normalize(float2(lens(px + float2(e, 0)) - lens(px - float2(e, 0)), lens(px + float2(0, e)) - lens(px - float2(0, e))) + 0.00001);
+  float inside = smoothstep(1.5, -1.5, d);
+  if (inside > 0.0) {
+    float depth = clamp(-d / (26.0 * s), 0.0, 1.0);
+    float bend = pow(1.0 - depth, 2.2);
+    float2 q = px - n * bend * 20.0 * s;
+    q = mix(q, q - (q - uOrb) * 0.18 * depth, 0.45 * depth);
+    float ab = (0.08 + 0.22 * uGlow) * bend * 14.0 * s;
+    half3 refr = half3(content.eval(q + n * ab).r, content.eval(q).g, content.eval(q - n * ab).b);
+    float2 fp = px / uRes.y; float t = uTime * (0.15 + 0.45 * uGlow);
+    float2 w = float2(fbm(fp * 3.0 + float2(0, t * 0.3)), fbm(fp * 3.0 + float2(5.2, 1.3) - t * 0.25));
+    float r = fbm(fp * 3.0 + 2.0 * w + float2(t * 0.15, -t * 0.1));
+    half3 film = mix(half3(0.047, 0.063, 0.169), ramp(r * 1.6 + t * 0.05), half(0.35 + 0.65 * smoothstep(0.25, 0.85, r)));
+    half3 glass = refr * half(1.0 - 0.22 * depth * (1.0 - uGlow)) + half3(0.02, 0.03, 0.06) * half(depth);
+    float rim = smoothstep(0.55, 0.0, depth) * (0.35 + 0.9 * uGlow);
+    float lip = smoothstep(-0.2, 1.0, n.y);
+    half3 lit = glass + ramp(atan(n.y, n.x) / 6.2831 + uTime * 0.12) * half(rim * (0.25 + 0.9 * lip));
+    float rr = mix(34.0, 62.0, uOpen) * s;
+    float bx = (px.x - uOrb.x) / (rr * 1.1);
+    float by = (px.y - (uOrb.y + rr * 0.42 - bx * bx * rr * 0.1)) / (rr * 0.10 + 3.0 * s);
+    float band = exp(-by * by) * smoothstep(1.0, 0.2, abs(bx)) * (0.35 + 0.9 * uGlow);
+    lit += ramp(bx * 0.45 + 0.5 + uTime * 0.08) * half(band * 0.9);
+    lit += ramp(uTime * 0.2) * half(uPulse * 0.35);
+    half g = dot(lit, half3(0.33));
+    lit = mix(lit, mix(lit, half3(1.0, 0.8, 0.5) * g, 0.5), half(uWarm * 0.5));
+    col = mix(col, mix(lit, film, half(uSolid)), half(inside));
+  }
+  float halo = exp(-max(d, 0.0) / (14.0 * s)) * (1.0 - inside) * uPresence;
+  col += ramp(atan(n.y, n.x) / 6.2831 + uTime * 0.12) * half(halo * (0.10 + 0.30 * uGlow) * (1.0 - uSolid * 0.5));
+  float2 c = abs(px - uRes * 0.5) - uRes * 0.5 + 40.0 * s;
+  float edge = length(max(c, 0.0)) + min(max(c.x, c.y), 0.0) - 40.0 * s;
+  col += ramp(atan(px.y - uRes.y * 0.5, px.x - uRes.x * 0.5) / 6.2831 + uTime * 0.15) * half(exp(edge / (5.0 * s)) * uGlow * 0.7);
+  return half4(col, base.a);
+}

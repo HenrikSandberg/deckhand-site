@@ -1,0 +1,43 @@
+{
+  "$description": "Tutor visual tokens. Iridescence ('film') is reserved for Tutor: if it shimmers, the AI is speaking.",
+  "field": { "deep": "#0C102B", "raised": "#151A3D", "top": "#2C3263" },
+  "film": {
+    "$description": "Thin-film ramp, sampled cyclically 0..1 in this order. Same stops in Metal, AGSL and GLSL.",
+    "stops": [
+      { "at": 0.00, "hex": "#52D9D6", "name": "aether" },
+      { "at": 0.20, "hex": "#A6F7ED", "name": "needle" },
+      { "at": 0.40, "hex": "#8A7CF6", "name": "violet" },
+      { "at": 0.60, "hex": "#E05BD0", "name": "magenta" },
+      { "at": 0.80, "hex": "#F2B65A", "name": "amber" },
+      { "at": 1.00, "hex": "#52D9D6", "name": "aether" }
+    ],
+    "uncertainTint": "#F2B65A",
+    "flatFallback": "#52D9D6"
+  },
+  "glow": {
+    "edgeWidthPt": 10,
+    "edgeBlurPt": 22,
+    "cardRingWidthPt": 2,
+    "cardRingBlurPt": 14,
+    "ruleNeverOverArt": true
+  },
+  "states": {
+    "$description": "Shader uniforms per state. intensity = film brightness, speed = flow speed, warm = 0..1 shift to amber + desaturation, spin = needle turns per second.",
+    "rest":      { "intensity": 0.35, "speed": 0.15, "warm": 0.0, "spin": 0.05, "edgeGlow": false },
+    "searching": { "intensity": 1.00, "speed": 0.60, "warm": 0.0, "spin": 0.80, "edgeGlow": true },
+    "found":     { "intensity": 1.40, "speed": 0.30, "warm": 0.0, "spin": 0.00, "edgeGlow": true, "pulseMs": 520, "haptic": "light impact" },
+    "uncertain": { "intensity": 0.55, "speed": 0.20, "warm": 0.70, "spin": 0.10, "edgeGlow": false }
+  },
+  "motionMs": {
+    "stateCrossfade": 400,
+    "cardRise": 650,
+    "cardFlip": 380,
+    "statusLine": 250,
+    "minSearchingBeforeResult": 1200
+  },
+  "accessibility": {
+    "reduceMotion": "film frozen at t=0, needle static, cards fade instead of fly; status text and progress stay",
+    "reduceTransparency": "no edge glow; film replaced by flatFallback 2pt ring",
+    "increaseContrast": "same as reduceTransparency"
+  }
+}

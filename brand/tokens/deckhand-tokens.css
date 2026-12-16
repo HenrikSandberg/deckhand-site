@@ -1,0 +1,145 @@
+/* Deckhand design tokens — generated from tokens.py. Do not edit by hand. */
+:root {
+  --dh-midnight-50: #EEF0FA;
+  --dh-midnight-100: #DCE0F4;
+  --dh-midnight-200: #B7BEE6;
+  --dh-midnight-300: #8E98CF;
+  --dh-midnight-400: #6874B3;
+  --dh-midnight-500: #4B5596;
+  --dh-midnight-600: #3A437C;
+  --dh-midnight-700: #2C3263;
+  --dh-midnight-800: #1C2149;
+  --dh-midnight-900: #131738;
+  --dh-midnight-950: #0C102B;
+  --dh-aether-50: #E9FDFA;
+  --dh-aether-100: #CFFAF4;
+  --dh-aether-200: #A6F7ED;
+  --dh-aether-300: #78E6E1;
+  --dh-aether-400: #52D9D6;
+  --dh-aether-500: #20BCC5;
+  --dh-aether-600: #0E9AA5;
+  --dh-aether-700: #097F8C;
+  --dh-aether-800: #07626D;
+  --dh-aether-900: #05444D;
+  --dh-ink-0: #FFFFFF;
+  --dh-ink-50: #F6F7FB;
+  --dh-ink-100: #EEF0F7;
+  --dh-ink-200: #D8DBE8;
+  --dh-ink-300: #B3B8CF;
+  --dh-ink-400: #8C92B0;
+  --dh-ink-500: #62688A;
+  --dh-ink-600: #4A5070;
+  --dh-ink-700: #2A2F4A;
+  --dh-ink-800: #1C2036;
+  --dh-ink-850: #141729;
+  --dh-ink-900: #0F1222;
+  --dh-ink-950: #0B0D1A;
+  --dh-ember-300: #F6BE7E;
+  --dh-ember-400: #F0A04B;
+  --dh-ember-600: #C26A1C;
+  --dh-ember-700: #9A5114;
+  --dh-mana-w: #F5E8B8;
+  --dh-mana-u: #85BDDB;
+  --dh-mana-b: #A8A196;
+  --dh-mana-r: #DE573D;
+  --dh-mana-g: #7AAD7A;
+  --dh-mana-c: #C7C7B8;
+  --dh-rarity-common: #9AA0B4;
+  --dh-rarity-uncommon: #B9C7D6;
+  --dh-rarity-rare: #D5AA48;
+  --dh-rarity-mythic: #EE783B;
+  --dh-space-xxs: 2px;
+  --dh-space-xs: 4px;
+  --dh-space-s: 8px;
+  --dh-space-m: 12px;
+  --dh-space-l: 16px;
+  --dh-space-xl: 24px;
+  --dh-space-xxl: 32px;
+  --dh-space-xxxl: 48px;
+  --dh-radius-xs: 4px;
+  --dh-radius-s: 8px;
+  --dh-radius-m: 12px;
+  --dh-radius-l: 16px;
+  --dh-radius-xl: 24px;
+  --dh-radius-full: 999px;
+  --dh-motion-fast: 150ms;
+  --dh-motion-base: 250ms;
+  --dh-motion-slow: 400ms;
+  --dh-ease: cubic-bezier(.2, .8, .2, 1);
+  --dh-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Inter", "Segoe UI", system-ui, sans-serif;
+  --dh-type-display: 700 34px/40px var(--dh-font);
+  --dh-type-title1: 600 28px/34px var(--dh-font);
+  --dh-type-title2: 600 22px/28px var(--dh-font);
+  --dh-type-title3: 600 20px/25px var(--dh-font);
+  --dh-type-headline: 600 17px/22px var(--dh-font);
+  --dh-type-body: 400 17px/22px var(--dh-font);
+  --dh-type-callout: 400 16px/21px var(--dh-font);
+  --dh-type-subhead: 400 15px/20px var(--dh-font);
+  --dh-type-footnote: 400 13px/18px var(--dh-font);
+  --dh-type-caption: 500 12px/16px var(--dh-font);
+
+  /* semantic roles, light */
+  --dh-background: var(--dh-ink-50);
+  --dh-surface: var(--dh-ink-0);
+  --dh-surface-raised: var(--dh-ink-100);
+  --dh-border: var(--dh-ink-200);
+  --dh-text-primary: var(--dh-midnight-950);
+  --dh-text-secondary: var(--dh-ink-600);
+  --dh-text-tertiary: var(--dh-ink-500);
+  --dh-accent: var(--dh-aether-700);
+  --dh-on-accent: var(--dh-ink-0);
+  --dh-accent-container: var(--dh-aether-100);
+  --dh-on-accent-container: var(--dh-aether-900);
+  --dh-brand-field: var(--dh-midnight-700);
+  --dh-signal: var(--dh-ember-700);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dh-background: var(--dh-ink-950);
+    --dh-surface: var(--dh-ink-850);
+    --dh-surface-raised: var(--dh-ink-800);
+    --dh-border: var(--dh-ink-700);
+    --dh-text-primary: var(--dh-ink-100);
+    --dh-text-secondary: var(--dh-ink-300);
+    --dh-text-tertiary: var(--dh-ink-400);
+    --dh-accent: var(--dh-aether-400);
+    --dh-on-accent: var(--dh-midnight-950);
+    --dh-accent-container: var(--dh-aether-900);
+    --dh-on-accent-container: var(--dh-aether-100);
+    --dh-brand-field: var(--dh-midnight-950);
+    --dh-signal: var(--dh-ember-400);
+  }
+}
+/* Force a scheme with data-theme="dark" | "light" on <html>. */
+:root[data-theme="dark"] {
+  --dh-background: var(--dh-ink-950);
+  --dh-surface: var(--dh-ink-850);
+  --dh-surface-raised: var(--dh-ink-800);
+  --dh-border: var(--dh-ink-700);
+  --dh-text-primary: var(--dh-ink-100);
+  --dh-text-secondary: var(--dh-ink-300);
+  --dh-text-tertiary: var(--dh-ink-400);
+  --dh-accent: var(--dh-aether-400);
+  --dh-on-accent: var(--dh-midnight-950);
+  --dh-accent-container: var(--dh-aether-900);
+  --dh-on-accent-container: var(--dh-aether-100);
+  --dh-brand-field: var(--dh-midnight-950);
+  --dh-signal: var(--dh-ember-400);
+}
+:root[data-theme="light"] {
+  --dh-background: var(--dh-ink-50);
+  --dh-surface: var(--dh-ink-0);
+  --dh-surface-raised: var(--dh-ink-100);
+  --dh-border: var(--dh-ink-200);
+  --dh-text-primary: var(--dh-midnight-950);
+  --dh-text-secondary: var(--dh-ink-600);
+  --dh-text-tertiary: var(--dh-ink-500);
+  --dh-accent: var(--dh-aether-700);
+  --dh-on-accent: var(--dh-ink-0);
+  --dh-accent-container: var(--dh-aether-100);
+  --dh-on-accent-container: var(--dh-aether-900);
+  --dh-brand-field: var(--dh-midnight-700);
+  --dh-signal: var(--dh-ember-700);
+}
+@media (prefers-reduced-motion: reduce) { :root { --dh-motion-fast: 0ms; --dh-motion-base: 0ms; --dh-motion-slow: 0ms; } }

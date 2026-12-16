@@ -1,0 +1,60 @@
+// Tutor film (thin-film / oil-slick shimmer) for Android RuntimeShader (API 33+).
+// Keep in step with tutor-film.frag.glsl and TutorFilm.metal.
+//
+// Compose usage:
+//   val shader = remember { RuntimeShader(TUTOR_FILM_AGSL) }
+//   shader.setFloatUniform("uSize", w, h); shader.setFloatUniform("uTime", t) ...
+//   Modifier.drawBehind { drawRect(ShaderBrush(shader)) }   // clip to the shape you want
+// Below API 33, draw a sweepGradient with the same five stops (see tutor.tokens.json) and rotate it.
+uniform float2 uSize;
+uniform float uTime;
+uniform float uIntensity;
+uniform float uSpeed;
+uniform float uWarm;
+uniform float uPulse;
+
+float th_hash(float2 p) { return fract(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+float th_noise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(th_hash(i), th_hash(i + float2(1, 0)), u.x),
+               mix(th_hash(i + float2(0, 1)), th_hash(i + float2(1, 1)), u.x), u.y);
+}
+float th_fbm(float2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 4; i++) { v += a * th_noise(p); p = p * 2.03 + float2(17, 9); a *= 0.5; }
+    return v;
+}
+half3 th_ramp(float k) {
+    half3 c0 = half3(0.322, 0.851, 0.839);
+    half3 c1 = half3(0.651, 0.969, 0.929);
+    half3 c2 = half3(0.541, 0.486, 0.965);
+    half3 c3 = half3(0.878, 0.357, 0.816);
+    half3 c4 = half3(0.949, 0.714, 0.353);
+    float x = fract(k) * 5.0;
+    half f = half(smoothstep(0.0, 1.0, fract(x)));
+    if (x < 1.0) return mix(c0, c1, f);
+    if (x < 2.0) return mix(c1, c2, f);
+    if (x < 3.0) return mix(c2, c3, f);
+    if (x < 4.0) return mix(c3, c4, f);
+    return mix(c4, c0, f);
+}
+half4 main(float2 fragCoord) {
+    float2 p = fragCoord / uSize.y;
+    float2 c = float2(0.5 * uSize.x / uSize.y, 0.5);
+    float t = uTime * uSpeed;
+    float2 q = float2(th_fbm(p * 1.6 + float2(0, t * 0.30)), th_fbm(p * 1.6 + float2(5.2, 1.3) - t * 0.25));
+    float r = th_fbm(p * 1.6 + 2.0 * q + float2(t * 0.15, -t * 0.10));
+    float h = r + 0.35 * length(p - c);
+    half3 film = th_ramp(h * 1.6 + t * 0.05);
+    half lum = half(smoothstep(0.25, 0.85, r));
+    half3 midnight = half3(0.047, 0.063, 0.169);
+    half3 col = mix(midnight, film, (0.35 + 0.65 * lum) * half(clamp(uIntensity, 0.0, 1.0)));
+    col += film * half(max(uIntensity - 1.0, 0.0) * 0.5);
+    half g = dot(col, half3(0.299, 0.587, 0.114));
+    col = mix(col, half3(g) * half3(1.15, 0.92, 0.62), half(uWarm * 0.7));
+    col += film * half(uPulse * 0.6);
+    return half4(clamp(col, 0.0, 1.0), 1.0);
+}

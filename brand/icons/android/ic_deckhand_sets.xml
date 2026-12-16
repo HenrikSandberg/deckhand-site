@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deckhand glyph, generated from the brand kit. Tint with Icon(tint = …). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:pathData="M21 22h57a8 8 0 0 1 8 8v46H29a8 8 0 0 1-8-8V22Z" android:strokeColor="#FF000000" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M14 31v45a11 11 0 0 0 11 11h53" android:strokeColor="#FF000000" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeAlpha=".68" />
+    <path android:pathData="M51 35c1.4 9.5 7.5 15.5 17 17-9.5 1.5-15.6 7.5-17 17-1.4-9.5-7.5-15.5-17-17 9.5-1.5 15.6-7.5 17-17Z" android:fillColor="#FF000000" />
+</vector>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutor – magisk uttrykk v2</title>
+<style>
+  :root { --mid:#0C102B; --ice:#A6F7ED; --ink:#E9ECF8; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:#05071a; color:var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 48px; display:grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 36px; align-items:start; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+  .phone { position:relative; width:100%; aspect-ratio: 390/844; border-radius: 54px; overflow:hidden; background:var(--mid); box-shadow: 0 0 0 10px #1a1d33, 0 0 0 11px #2c3263, 0 30px 80px rgba(0,0,0,.6); }
+  .phone canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing:-.01em; }
+  .lede { color:#b9bfdc; margin: 0 0 22px; max-width: 56ch; }
+  .group { margin: 0 0 22px; }
+  .group h2 { font-size: 13px; text-transform: uppercase; letter-spacing:.08em; color:#8c92b0; margin:0 0 10px; font-weight:600; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; }
+  button { font: inherit; color: var(--ink); background: rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 8px 14px; cursor:pointer; }
+  button:hover { background: rgba(255,255,255,.12); }
+  button.on { background: var(--ink); color: var(--mid); border-color: transparent; }
+  button.play { background: linear-gradient(90deg,#52D9D6,#8A7CF6,#E05BD0); color:#0C102B; border:0; font-weight:600; }
+  input[type=range] { width: 100%; accent-color: #A6F7ED; }
+  .scale { display:flex; justify-content:space-between; font-size:12px; color:#8c92b0; }
+  ul.notes { margin:0; padding-left: 18px; color:#c9cde4; }
+  ul.notes li { margin: 0 0 8px; }
+  .k { color: var(--ice); }
+  .syms > div { width: 84px; height: 84px; }
+  .syms svg { width: 100%; height: 100%; display:block; }
+</style>
+</head>
+<body>
+<main>
+  <div class="phone"><canvas id="gl"></canvas></div>
+  <section>
+    <h1>Tutor, mer magisk</h1>
+    <p class="lede">Midt på skjermen ligger en rå kilde til magi: en flytende glasskule som bryter lyset bak seg, med en regnbuekant som Siri. Når Tutor jobber, bobler små dråper av den, og en flokk av lys strømmer ut og danner abstrakte, flytende formasjoner rundt den, som stær på himmelen og magi i Harry Potter-filmene.</p>
+
+    <div class="group">
+      <h2>Symbolet</h2>
+      <div class="row syms"><div style="color:#A6F7ED"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M78.00 48.00 L74.35 48.85 L72.70 49.59 L71.47 50.26 L70.47 50.88 L69.62 51.46 L68.88 52.01 L68.21 52.54 L67.60 53.05 L67.05 53.54 L66.53 54.02 L66.04 54.48 L65.58 54.94 L65.15 55.39 L64.73 55.83 L64.33 56.28 L63.95 56.72 L63.57 57.15 L63.21 57.60 L62.85 58.04 L62.50 58.49 L62.15 58.94 L61.81 59.40 L61.47 59.88 L61.13 60.36 L60.79 60.85 L60.44 61.37 L60.10 61.90 L59.75 62.45 L59.39 63.03 L59.03 63.64 L58.66 64.28 L58.28 64.97 L57.88 65.70 L57.47 66.49 L57.04 67.34 L56.59 68.28 L56.11 69.31 L55.60 70.47 L55.06 71.79 L54.46 73.32 L53.81 75.13 L53.09 77.37 L52.26 80.28 L51.27 84.50 L50.00 95.20 L48.73 84.50 L47.74 80.28 L46.91 77.37 L46.19 75.13 L45.54 73.32 L44.94 71.79 L44.40 70.47 L43.89 69.31 L43.41 68.28 L42.96 67.34 L42.53 66.49 L42.12 65.70 L41.72 64.97 L41.34 64.28 L40.97 63.64 L40.61 63.03 L40.25 62.45 L39.90 61.90 L39.56 61.37 L39.21 60.85 L38.87 60.36 L38.53 59.88 L38.19 59.40 L37.85 58.94 L37.50 58.49 L37.15 58.04 L36.79 57.60 L36.43 57.15 L36.05 56.72 L35.67 56.28 L35.27 55.83 L34.85 55.39 L34.42 54.94 L33.96 54.48 L33.47 54.02 L32.95 53.54 L32.40 53.05 L31.79 52.54 L31.12 52.01 L30.38 51.46 L29.53 50.88 L28.53 50.26 L27.30 49.59 L25.65 48.85 L22.00 48.00 L26.00 47.16 L27.78 46.45 L29.09 45.80 L30.14 45.21 L31.04 44.66 L31.82 44.14 L32.51 43.64 L33.14 43.17 L33.71 42.71 L34.25 42.27 L34.74 41.84 L35.21 41.41 L35.65 41.00 L36.07 40.59 L36.48 40.19 L36.87 39.79 L37.24 39.39 L37.61 39.00 L37.96 38.60 L38.31 38.19 L38.66 37.79 L39.00 37.37 L39.33 36.95 L39.67 36.53 L40.00 36.09 L40.34 35.63 L40.67 35.16 L41.01 34.68 L41.36 34.17 L41.71 33.64 L42.07 33.08 L42.44 32.49 L42.81 31.86 L43.21 31.18 L43.61 30.45 L44.04 29.65 L44.49 28.78 L44.96 27.80 L45.47 26.69 L46.02 25.42 L46.61 23.91 L47.28 22.08 L48.02 19.72 L48.89 16.33 L50.00 8.00 L51.11 16.33 L51.98 19.72 L52.72 22.08 L53.39 23.91 L53.98 25.42 L54.53 26.69 L55.04 27.80 L55.51 28.78 L55.96 29.65 L56.39 30.45 L56.79 31.18 L57.19 31.86 L57.56 32.49 L57.93 33.08 L58.29 33.64 L58.64 34.17 L58.99 34.68 L59.33 35.16 L59.66 35.63 L60.00 36.09 L60.33 36.53 L60.67 36.95 L61.00 37.37 L61.34 37.79 L61.69 38.19 L62.04 38.60 L62.39 39.00 L62.76 39.39 L63.13 39.79 L63.52 40.19 L63.93 40.59 L64.35 41.00 L64.79 41.41 L65.26 41.84 L65.75 42.27 L66.29 42.71 L66.86 43.17 L67.49 43.64 L68.18 44.14 L68.96 44.66 L69.86 45.21 L70.91 45.80 L72.22 46.45 L74.00 47.16 Z M58.00 49.60 A8.00 8.00 0 1 0 42.00 49.60 A8.00 8.00 0 1 0 58.00 49.60 Z"/><path fill="currentColor" d="M82 8c.8 5.2 4 8.4 9.2 9.2-5.2.8-8.4 4-9.2 9.2-.8-5.2-4-8.4-9.2-9.2 5.2-.8 8.4-4 9.2-9.2Z"/></svg></div><div style="color:#A6F7ED"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"><path d="M78.00 48.00 L74.35 48.85 L72.70 49.59 L71.47 50.26 L70.47 50.88 L69.62 51.46 L68.88 52.01 L68.21 52.54 L67.60 53.05 L67.05 53.54 L66.53 54.02 L66.04 54.48 L65.58 54.94 L65.15 55.39 L64.73 55.83 L64.33 56.28 L63.95 56.72 L63.57 57.15 L63.21 57.60 L62.85 58.04 L62.50 58.49 L62.15 58.94 L61.81 59.40 L61.47 59.88 L61.13 60.36 L60.79 60.85 L60.44 61.37 L60.10 61.90 L59.75 62.45 L59.39 63.03 L59.03 63.64 L58.66 64.28 L58.28 64.97 L57.88 65.70 L57.47 66.49 L57.04 67.34 L56.59 68.28 L56.11 69.31 L55.60 70.47 L55.06 71.79 L54.46 73.32 L53.81 75.13 L53.09 77.37 L52.26 80.28 L51.27 84.50 L50.00 95.20 L48.73 84.50 L47.74 80.28 L46.91 77.37 L46.19 75.13 L45.54 73.32 L44.94 71.79 L44.40 70.47 L43.89 69.31 L43.41 68.28 L42.96 67.34 L42.53 66.49 L42.12 65.70 L41.72 64.97 L41.34 64.28 L40.97 63.64 L40.61 63.03 L40.25 62.45 L39.90 61.90 L39.56 61.37 L39.21 60.85 L38.87 60.36 L38.53 59.88 L38.19 59.40 L37.85 58.94 L37.50 58.49 L37.15 58.04 L36.79 57.60 L36.43 57.15 L36.05 56.72 L35.67 56.28 L35.27 55.83 L34.85 55.39 L34.42 54.94 L33.96 54.48 L33.47 54.02 L32.95 53.54 L32.40 53.05 L31.79 52.54 L31.12 52.01 L30.38 51.46 L29.53 50.88 L28.53 50.26 L27.30 49.59 L25.65 48.85 L22.00 48.00 L26.00 47.16 L27.78 46.45 L29.09 45.80 L30.14 45.21 L31.04 44.66 L31.82 44.14 L32.51 43.64 L33.14 43.17 L33.71 42.71 L34.25 42.27 L34.74 41.84 L35.21 41.41 L35.65 41.00 L36.07 40.59 L36.48 40.19 L36.87 39.79 L37.24 39.39 L37.61 39.00 L37.96 38.60 L38.31 38.19 L38.66 37.79 L39.00 37.37 L39.33 36.95 L39.67 36.53 L40.00 36.09 L40.34 35.63 L40.67 35.16 L41.01 34.68 L41.36 34.17 L41.71 33.64 L42.07 33.08 L42.44 32.49 L42.81 31.86 L43.21 31.18 L43.61 30.45 L44.04 29.65 L44.49 28.78 L44.96 27.80 L45.47 26.69 L46.02 25.42 L46.61 23.91 L47.28 22.08 L48.02 19.72 L48.89 16.33 L50.00 8.00 L51.11 16.33 L51.98 19.72 L52.72 22.08 L53.39 23.91 L53.98 25.42 L54.53 26.69 L55.04 27.80 L55.51 28.78 L55.96 29.65 L56.39 30.45 L56.79 31.18 L57.19 31.86 L57.56 32.49 L57.93 33.08 L58.29 33.64 L58.64 34.17 L58.99 34.68 L59.33 35.16 L59.66 35.63 L60.00 36.09 L60.33 36.53 L60.67 36.95 L61.00 37.37 L61.34 37.79 L61.69 38.19 L62.04 38.60 L62.39 39.00 L62.76 39.39 L63.13 39.79 L63.52 40.19 L63.93 40.59 L64.35 41.00 L64.79 41.41 L65.26 41.84 L65.75 42.27 L66.29 42.71 L66.86 43.17 L67.49 43.64 L68.18 44.14 L68.96 44.66 L69.86 45.21 L70.91 45.80 L72.22 46.45 L74.00 47.16 Z"/><circle cx="50" cy="49.60" r="8.00"/></g><path fill="currentColor" d="M82 8c.8 5.2 4 8.4 9.2 9.2-5.2.8-8.4 4-9.2 9.2-.8-5.2-4-8.4-9.2-9.2 5.2-.8 8.4-4 9.2-9.2Z"/></svg></div><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="f" x1="20" y1="5" x2="80" y2="95" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#52D9D6"/><stop offset=".25" stop-color="#A6F7ED"/><stop offset=".5" stop-color="#8A7CF6"/><stop offset=".75" stop-color="#E05BD0"/><stop offset="1" stop-color="#F2B65A"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="#0C102B"/><path fill="url(#f)" fill-rule="evenodd" d="M78.00 48.00 L74.35 48.85 L72.70 49.59 L71.47 50.26 L70.47 50.88 L69.62 51.46 L68.88 52.01 L68.21 52.54 L67.60 53.05 L67.05 53.54 L66.53 54.02 L66.04 54.48 L65.58 54.94 L65.15 55.39 L64.73 55.83 L64.33 56.28 L63.95 56.72 L63.57 57.15 L63.21 57.60 L62.85 58.04 L62.50 58.49 L62.15 58.94 L61.81 59.40 L61.47 59.88 L61.13 60.36 L60.79 60.85 L60.44 61.37 L60.10 61.90 L59.75 62.45 L59.39 63.03 L59.03 63.64 L58.66 64.28 L58.28 64.97 L57.88 65.70 L57.47 66.49 L57.04 67.34 L56.59 68.28 L56.11 69.31 L55.60 70.47 L55.06 71.79 L54.46 73.32 L53.81 75.13 L53.09 77.37 L52.26 80.28 L51.27 84.50 L50.00 95.20 L48.73 84.50 L47.74 80.28 L46.91 77.37 L46.19 75.13 L45.54 73.32 L44.94 71.79 L44.40 70.47 L43.89 69.31 L43.41 68.28 L42.96 67.34 L42.53 66.49 L42.12 65.70 L41.72 64.97 L41.34 64.28 L40.97 63.64 L40.61 63.03 L40.25 62.45 L39.90 61.90 L39.56 61.37 L39.21 60.85 L38.87 60.36 L38.53 59.88 L38.19 59.40 L37.85 58.94 L37.50 58.49 L37.15 58.04 L36.79 57.60 L36.43 57.15 L36.05 56.72 L35.67 56.28 L35.27 55.83 L34.85 55.39 L34.42 54.94 L33.96 54.48 L33.47 54.02 L32.95 53.54 L32.40 53.05 L31.79 52.54 L31.12 52.01 L30.38 51.46 L29.53 50.88 L28.53 50.26 L27.30 49.59 L25.65 48.85 L22.00 48.00 L26.00 47.16 L27.78 46.45 L29.09 45.80 L30.14 45.21 L31.04 44.66 L31.82 44.14 L32.51 43.64 L33.14 43.17 L33.71 42.71 L34.25 42.27 L34.74 41.84 L35.21 41.41 L35.65 41.00 L36.07 40.59 L36.48 40.19 L36.87 39.79 L37.24 39.39 L37.61 39.00 L37.96 38.60 L38.31 38.19 L38.66 37.79 L39.00 37.37 L39.33 36.95 L39.67 36.53 L40.00 36.09 L40.34 35.63 L40.67 35.16 L41.01 34.68 L41.36 34.17 L41.71 33.64 L42.07 33.08 L42.44 32.49 L42.81 31.86 L43.21 31.18 L43.61 30.45 L44.04 29.65 L44.49 28.78 L44.96 27.80 L45.47 26.69 L46.02 25.42 L46.61 23.91 L47.28 22.08 L48.02 19.72 L48.89 16.33 L50.00 8.00 L51.11 16.33 L51.98 19.72 L52.72 22.08 L53.39 23.91 L53.98 25.42 L54.53 26.69 L55.04 27.80 L55.51 28.78 L55.96 29.65 L56.39 30.45 L56.79 31.18 L57.19 31.86 L57.56 32.49 L57.93 33.08 L58.29 33.64 L58.64 34.17 L58.99 34.68 L59.33 35.16 L59.66 35.63 L60.00 36.09 L60.33 36.53 L60.67 36.95 L61.00 37.37 L61.34 37.79 L61.69 38.19 L62.04 38.60 L62.39 39.00 L62.76 39.39 L63.13 39.79 L63.52 40.19 L63.93 40.59 L64.35 41.00 L64.79 41.41 L65.26 41.84 L65.75 42.27 L66.29 42.71 L66.86 43.17 L67.49 43.64 L68.18 44.14 L68.96 44.66 L69.86 45.21 L70.91 45.80 L72.22 46.45 L74.00 47.16 Z M58.00 49.60 A8.00 8.00 0 1 0 42.00 49.60 A8.00 8.00 0 1 0 58.00 49.60 Z"/><path fill="#A6F7ED" d="M82 8c.8 5.2 4 8.4 9.2 9.2-5.2.8-8.4 4-9.2 9.2-.8-5.2-4-8.4-9.2-9.2 5.2-.8 8.4-4 9.2-9.2Z"/></svg></div></div>
+    </div>
+    <div class="group">
+      <h2>Tilstand</h2>
+      <div class="row" id="states">
+        <button data-s="rest" class="on">Hviler</button>
+        <button data-s="searching">Leter</button>
+        <button data-s="found">Funnet</button>
+        <button data-s="uncertain">Usikker</button>
+      </div>
+    </div>
+    <div class="group">
+      <h2>Materiale</h2>
+      <input id="solid" type="range" min="0" max="1" step="0.01" value="0">
+      <div class="scale"><span>Helt gjennomsiktig</span><span>Solid</span></div>
+    </div>
+    <div class="group">
+      <div class="row"><button class="play" id="play">Spill av et helt bygg</button></div>
+    </div>
+    <div class="group">
+      <h2>Hva du ser</h2>
+      <ul class="notes">
+        <li><span class="k">Symbolet</span> er en firestrålet gnist der den nederste strålen er litt lengre, som kompassnålen i Deckhand-merket, med et rundt øye i midten. I hvile er Tutor dette symbolet i glass. Når Tutor begynner å jobbe, smelter symbolet til en flytende kule. Når Tutor er ferdig, trekker alt seg sammen til symbolet igjen.</li>
+        <li><span class="k">Kilden</span> er en flytende glasskule midt på skjermen, så den virker på alle telefoner, med eller uten Dynamic Island. Den bryter alt bak seg og deler lyset i rødt, grønt og blått langs kanten. Fra «solid» blir den gradvis helt gjennomsiktig når Tutor våkner.</li>
+        <li><span class="k">Flokken</span> består av rundt 4 000 lyspartikler med etterslep. Den går gjennom fem abstrakte formasjoner, og hver partikkel kommer litt etter den forrige, så formen bølger som en stærflokk.</li>
+        <li><span class="k">Magien</span>: når Tutor finner kortene, trekker flokken seg sammen til et kort og eksploderer i gnister. «Usikker» gjør den varm og rufsete.</li>
+        <li>Teksten under linsen er der for å vise at glasset er gjennomsiktig. Linsen legges aldri over kortbilder.</li>
+        <li>Med «Reduser bevegelse» står flokken stille som en sky og bare glasset lyser.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false });
+if (!gl) { document.querySelector('.phone').innerHTML = '<p style="padding:24px">WebGL2 mangler i denne nettleseren.</p>'; return; }
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- sizes ----------
+let W = 0, H = 0, DPR = 1;
+const bg = document.createElement('canvas'); const bctx = bg.getContext('2d');
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const r = canvas.getBoundingClientRect();
+  W = Math.round(r.width * DPR); H = Math.round(r.height * DPR);
+  canvas.width = W; canvas.height = H; bg.width = W; bg.height = H;
+  makeTargets(); drawBackground(); allocFBO();
+}
+
+// ---------- background "app" (text only, no card art) ----------
+let statusText = 'Hviler';
+function drawBackground() {
+  const s = W / 390;
+  const g = bctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#131738'); g.addColorStop(.55, '#0C102B'); g.addColorStop(1, '#070918');
+  bctx.fillStyle = g; bctx.fillRect(0, 0, W, H);
+  bctx.fillStyle = 'rgba(255,255,255,.92)';
+  bctx.font = `600 ${15*s}px -apple-system, Segoe UI, Roboto, sans-serif`;
+  bctx.fillText('08:20', 34*s, 26*s);
+  bctx.font = `700 ${30*s}px -apple-system, Segoe UI, Roboto, sans-serif`;
+  bctx.fillText('Vorinclex', 24*s, 118*s);
+  bctx.font = `${15*s}px -apple-system, Segoe UI, Roboto, sans-serif`;
+  bctx.fillStyle = 'rgba(233,236,248,.72)';
+  bctx.fillText('Proliferate og gift · Bracket 3', 24*s, 144*s);
+  bctx.fillStyle = 'rgba(166,247,237,.9)';
+  bctx.font = `600 ${17*s}px -apple-system, Segoe UI, Roboto, sans-serif`;
+  bctx.fillText(statusText, 24*s, 720*s);
+  bctx.fillStyle = 'rgba(255,255,255,.12)';
+  roundRect(24*s, 738*s, 342*s, 4*s, 2*s); bctx.fill();
+  bctx.fillStyle = 'rgba(166,247,237,.9)';
+  roundRect(24*s, 738*s, 342*s*progress, 4*s, 2*s); bctx.fill();
+  bctx.fillStyle = 'rgba(233,236,248,.5)';
+  bctx.font = `${13*s}px -apple-system, Segoe UI, Roboto, sans-serif`;
+  bctx.fillText('Dette tar vanligvis 20–60 sekunder.', 24*s, 766*s);
+  bgDirty = true;
+}
+function roundRect(x,y,w,h,r){ bctx.beginPath(); bctx.roundRect ? bctx.roundRect(x,y,w,h,r) : bctx.rect(x,y,w,h); }
+
+// ---------- GL helpers ----------
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+function prog(vs, fs) { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; }
+const quadVS = `#version 300 es
+in vec2 p; out vec2 uv; void main(){ uv = p*.5+.5; gl_Position = vec4(p,0,1); }`;
+const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+function drawQuad(p) { const l = gl.getAttribLocation(p, 'p'); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+
+// fade pass for trails
+const fadeP = prog(quadVS, `#version 300 es
+precision highp float; in vec2 uv; uniform sampler2D t; uniform float k; out vec4 o;
+void main(){ vec4 c = texture(t, uv); o = vec4(c.rgb * k, 1.); }`);
+
+// particles
+const ptVS = `#version 300 es
+in vec4 a; uniform vec2 res; uniform float dpr; out float sp; out float al;
+void main(){ vec2 p = a.xy / res * 2. - 1.; p.y = -p.y; gl_Position = vec4(p, 0, 1);
+  sp = a.z; al = a.w; gl_PointSize = dpr * (1.4 + 1.6 * clamp(a.z * .004, 0., 1.)); }`;
+const ptFS = `#version 300 es
+precision highp float; in float sp; in float al; uniform float warm; uniform float hueShift; out vec4 o;
+vec3 ramp(float k){ vec3 c0=vec3(.322,.851,.839), c1=vec3(.651,.969,.929), c2=vec3(.541,.486,.965), c3=vec3(.878,.357,.816), c4=vec3(.949,.714,.353);
+  float x = fract(k)*5.; float f = smoothstep(0.,1.,fract(x));
+  if(x<1.) return mix(c0,c1,f); if(x<2.) return mix(c1,c2,f); if(x<3.) return mix(c2,c3,f); if(x<4.) return mix(c3,c4,f); return mix(c4,c0,f); }
+void main(){ vec2 d = gl_PointCoord - .5; float r = length(d); if (r > .5) discard;
+  float soft = smoothstep(.5, 0., r);
+  vec3 c = ramp(.05 + clamp(sp*.0016, 0., .55) + hueShift);
+  c = mix(c, vec3(1.,.78,.45), warm*.75);
+  o = vec4(c * soft * al, 1.); }`;
+const ptP = prog(ptVS, ptFS);
+
+// composite: background + particles + glass lens
+const compFS = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o;
+uniform sampler2D bgT, fxT; uniform vec2 res; uniform float time, solid, open, drop, glow, warm, pulse, dpr;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),u.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x), u.y); }
+float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<4;i++){ v+=a*noise(p); p=p*2.03+vec2(17,9); a*=.5; } return v; }
+vec3 ramp(float k){ vec3 c0=vec3(.322,.851,.839), c1=vec3(.651,.969,.929), c2=vec3(.541,.486,.965), c3=vec3(.878,.357,.816), c4=vec3(.949,.714,.353);
+  float x = fract(k)*5.; float f = smoothstep(0.,1.,fract(x));
+  if(x<1.) return mix(c0,c1,f); if(x<2.) return mix(c1,c2,f); if(x<3.) return mix(c2,c3,f); if(x<4.) return mix(c3,c4,f); return mix(c4,c0,f); }
+float sdRoundBox(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q,0.)) + min(max(q.x,q.y),0.) - r; }
+float smin(float a, float b, float k){ float h = clamp(.5+.5*(b-a)/k, 0., 1.); return mix(b,a,h) - k*h*(1.-h); }
+// The lens: the island capsule, melting into a droplet that falls while Tutor works.
+// The Tutor symbol: a four-point spark with a longer lower ray (the compass needle from the brand mark)
+// and a round eye in the middle. Built as a polygon from a polar superellipse, so the shape matches symbol.svg.
+uniform float morph;  // 0 = symbol, 1 = liquid blob
+float starR(float th){ float c = cos(th), sn = sin(th); float b = sn > 0. ? 1.18 : 1.0;
+  return pow(pow(abs(c/.7), .62) + pow(abs(sn/b), .62), -1./.62); }
+float sdSymbol(vec2 p, float R){
+  p /= R;
+  float d = 1e9; float sgn = 1.;
+  const int NV = 32;
+  vec2 v0 = vec2(starR(0.), 0.);
+  for (int i = 1; i <= NV; i++) {
+    float th = 6.2831853 * float(i) / float(NV);
+    vec2 v1 = vec2(cos(th), sin(th)) * starR(th);
+    vec2 e = v1 - v0, w = p - v0;
+    vec2 b = w - e*clamp(dot(w,e)/dot(e,e), 0., 1.);
+    d = min(d, dot(b,b));
+    bvec3 cnd = bvec3(p.y >= v0.y, p.y < v1.y, e.x*w.y > e.y*w.x);
+    if (all(cnd) || all(not(cnd))) sgn = -sgn;
+    v0 = v1;
+  }
+  float star = sgn * sqrt(d) - .035;
+  float eye = .2 - length(p - vec2(0., .04));
+  return max(star, eye) * R;
+}
+// The source: a liquid glass orb in the middle of the screen. Small droplets bubble off it while Tutor works.
+uniform vec2 orbC;
+float lensBlob(vec2 p){
+  float s = res.x / 390.;
+  float r0 = mix(34., 62., open) * s * (1. + .04*sin(time*1.7));
+  float wob = (fbm((p-orbC)/(30.*s) + time*(.25 + .35*glow)) - .5) * (6. + 16.*glow) * s;
+  float d = length(p - orbC) - r0 + wob;
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i);
+    float a = time*(.35 + .12*fi) + fi*1.7;
+    float dist = (r0 + (18. + 26.*sin(time*.9 + fi*2.3)) * s) * drop;
+    vec2 c = orbC + vec2(cos(a), sin(a)*.8) * dist;
+    float rr = (9. + 6.*fi) * s * drop;
+    d = smin(d, length(p - c) - rr, 26.*s);
+  }
+  return d;
+}
+float lens(vec2 p){
+  float s = res.x / 390.;
+  float far = length(p - orbC);
+  if (far > 175.*s) return far - 60.*s;   // cheap outside the source
+  float sym = sdSymbol(p - orbC, 80.*s);
+  if (morph <= 0.001) return sym;
+  // melt: the symbol softens into the liquid blob and back again
+  return mix(sym, lensBlob(p), smoothstep(0., 1., morph));
+}
+vec3 scene(vec2 q){ q = clamp(q, vec2(0.), vec2(1.)); return texture(bgT, q).rgb + texture(fxT, vec2(q.x, 1.-q.y)).rgb; }
+void main(){
+  vec2 px = vec2(uv.x, 1.-uv.y) * res;
+  vec3 col = scene(vec2(uv.x, 1.-uv.y));
+  float d = lens(px);
+  float e = 1.5 * dpr;
+  vec2 n = normalize(vec2(lens(px+vec2(e,0))-lens(px-vec2(e,0)), lens(px+vec2(0,e))-lens(px-vec2(0,e))) + 1e-5);
+  float s = res.x/390.;
+  float inside = smoothstep(1.5*dpr, -1.5*dpr, d);
+  if (inside > 0.) {
+    float depth = clamp(-d / (26.*s), 0., 1.);          // 0 at the rim, 1 deep inside
+    float bend = pow(1. - depth, 2.2);
+    vec2 off = -n * bend * 20. * s;                      // refraction pushes the view toward the rim
+    float ab = (.08 + .22*glow) * bend;                  // chromatic aberration grows near the rim
+    vec2 q = (px + off) / res;
+    vec3 refr;
+    refr.r = scene(q + n*ab*14.*s/res).r;
+    refr.g = scene(q).g;
+    refr.b = scene(q - n*ab*14.*s/res).b;
+    // magnification in the middle, like a drop of water
+    refr = mix(refr, scene((px - (px - orbC)*.18*depth)/res), depth*.45);
+    // the solid state: midnight film, as before
+    vec2 fp = px / res.y;
+    float t = time * (.15 + .45*glow);
+    vec2 w = vec2(fbm(fp*3.+vec2(0,t*.3)), fbm(fp*3.+vec2(5.2,1.3)-t*.25));
+    float r = fbm(fp*3.+2.*w+vec2(t*.15,-t*.1));
+    vec3 film = mix(vec3(.047,.063,.169), ramp(r*1.6 + t*.05), .35 + .65*smoothstep(.25,.85,r));
+    vec3 glass = refr * (1. - .22*depth*(1.-glow)) + vec3(.02,.03,.06)*depth;     // slightly darker core, like the island
+    // spectral rim: a rainbow that runs around the edge
+    float ang = atan(n.y, n.x);
+    float rim = smoothstep(.55, 0., depth) * (.35 + .9*glow);
+    vec3 spec = ramp(ang/6.2831 + time*.12) ;
+    float lip = smoothstep(-.2, 1., n.y);                // light catches the lower lip, like Siri
+    vec3 lit = glass + spec * rim * (.25 + .9*lip);
+    // the caustic: a rainbow flare inside the lower half of the drop
+    vec2 dcen = orbC;
+    float rr = mix(34., 62., open) * s;
+    float bx = (px.x - dcen.x) / (rr*1.1);
+    float by = (px.y - (dcen.y + rr*.42 - bx*bx*rr*.1)) / (rr*.10 + 3.*s);
+    float band = exp(-by*by) * smoothstep(1., .2, abs(bx)) * (.35 + .9*glow);
+    
+    lit += ramp(bx*.45 + .5 + time*.08) * band * .9;
+    lit += ramp(time*.2)*pulse*.35;
+    lit = mix(lit, mix(lit, vec3(1.,.8,.5)*dot(lit, vec3(.33)), .5), warm*.5);
+    col = mix(col, mix(lit, film, solid), inside);
+  }
+  // soft halo outside the lens
+  float halo = exp(-max(d,0.)/(14.*s)) * (1.-inside);
+  col += ramp(atan(n.y,n.x)/6.2831 + time*.12) * halo * (.10 + .30*glow) * (1.-solid*.5);
+  // Siri edge glow around the whole screen while working
+  vec2 c = abs(px - res*.5) - res*.5 + 54.*s;
+  float edge = length(max(c,0.)) + min(max(c.x,c.y),0.) - 54.*s;
+  float eg = exp(edge / (5.*s)) * glow;
+  col += ramp(atan(px.y-res.y*.5, px.x-res.x*.5)/6.2831 + time*.15) * eg * .7;
+  o = vec4(col, 1.);
+}`;
+const compP = prog(quadVS, compFS);
+
+// ---------- textures / FBOs ----------
+const bgTex = gl.createTexture(); let bgDirty = true;
+let fx = [], fxIdx = 0;
+function allocFBO() {
+  fx.forEach(f => { gl.deleteTexture(f.t); gl.deleteFramebuffer(f.f); });
+  fx = [0,1].map(() => {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    gl.clearColor(0,0,0,1); gl.clear(gl.COLOR_BUFFER_BIT);
+    return { t, f };
+  });
+}
+
+// ---------- the flock ----------
+const N = 4200;
+const P = new Float32Array(N*2), V = new Float32Array(N*2), T = new Float32Array(N*2);
+const R1 = new Float32Array(N), R2 = new Float32Array(N), R3 = new Float32Array(N);
+const draw = new Float32Array(N*4);
+for (let i = 0; i < N; i++) { R1[i] = Math.random(); R2[i] = Math.random(); R3[i] = Math.random(); }
+const ptBuf = gl.createBuffer();
+let sparks = [];
+
+// Formations: each maps a particle's fixed randoms to a point, so morphs flow instead of teleporting.
+const TAU = Math.PI*2;
+function gauss(u, v) { return Math.sqrt(-2*Math.log(u+1e-6)) * Math.cos(TAU*v); }
+const formations = [
+  // 1. the hook from the photo: a long body that curls into a fat head
+  (i, t) => { const u = R1[i]; const a = -0.4 + u*4.2 + .3*Math.sin(t*.6);
+    const rad = 70 + 40*Math.sin(u*3.1);
+    const th = (8 + 60*Math.pow(u,2.2)) * Math.sqrt(R2[i]);
+    const cx = Math.cos(a)*rad*(1.2-u*.5), cy = Math.sin(a)*rad*(.8+u*.4);
+    const ang = TAU*R3[i]; return [cx*1.25 + Math.cos(ang)*th, cy*1.1 + Math.sin(ang)*th*.7]; },
+  // 2. a ribbon: figure of eight with a twisting width
+  (i, t) => { const u = R1[i]*TAU; const tw = Math.cos(u*2 + t*.8);
+    const off = (R2[i]-.5) * 46 * (.25 + Math.abs(tw));
+    return [Math.sin(u)*130 + off*Math.cos(u), Math.sin(u*2)*70 + off*Math.sin(u)*.6 + gauss(R3[i],R2[i])*3]; },
+  // 3. a vortex, thick at one side
+  (i, t) => { const a = R1[i]*TAU + t*.5; const rr = 85 + 30*Math.sin(a*2 - t) + gauss(R2[i],R3[i])*(10+18*(.5+.5*Math.sin(a)));
+    return [Math.cos(a)*rr*1.3, Math.sin(a)*rr*.75]; },
+  // 4. two clouds pulling apart with a thread between them
+  (i, t) => { const side = R1[i] < .45 ? -1 : (R1[i] > .55 ? 1 : 0);
+    if (side === 0) { const u = (R1[i]-.45)/.1; return [(u-.5)*220, Math.sin(u*Math.PI*2 + t)*20 + gauss(R2[i],R3[i])*6]; }
+    const r = 45*Math.sqrt(R2[i]) + 8; const a = TAU*R3[i]; const sq = side>0 ? .7 : 1.1;
+    return [side*115 + Math.cos(a)*r*1.2, side*-20 + Math.sin(a)*r*sq]; },
+  // 5. a wave front sweeping like starlings
+  (i, t) => { const u = R1[i]; const x = (u-.5)*300; const y = Math.sin(u*5 + t*.9)*42 + Math.sin(u*11 - t)*10;
+    const th = 10 + 34*Math.sin(u*Math.PI); return [x, y + (R2[i]-.5)*th*2]; },
+];
+const starR = th => { const c = Math.cos(th), sn = Math.sin(th), b = sn > 0 ? 1.18 : 1;
+  return Math.pow(Math.pow(Math.abs(c/.7), .62) + Math.pow(Math.abs(sn/b), .62), -1/.62); };
+const symbolPt = (i) => { const th = R1[i]*TAU; const r = starR(th) * 80 * (R2[i] < .8 ? 1 : .2 + .7*R3[i]);
+  return [Math.cos(th)*r, Math.sin(th)*r]; };
+const card = (i) => { // a card: outline-heavy rectangle
+  const w = 116, h = 162; const u = R1[i];
+  if (R2[i] < .72) { const per = 2*(w+h); let s = u*per;
+    if (s < w) return [s - w/2, -h/2]; s -= w; if (s < h) return [w/2, s - h/2]; s -= h; if (s < w) return [w/2 - s, h/2]; s -= w; return [-w/2, h/2 - s]; }
+  return [(R3[i]-.5)*w*.86, (u-.5)*h*.86];
+};
+
+let flockCenter = [0,0], scaleK = 1;
+function makeTargets() { scaleK = W/390; flockCenter = [W*.5, H*.46]; }
+const orb = () => [W*.5, H*.46];
+
+function initParticles() { const s = W/390;
+  for (let i = 0; i < N; i++) { P[2*i] = W*.5 + (R2[i]-.5)*40*s; P[2*i+1] = H*.46 + (R3[i]-.5)*40*s; V[2*i] = V[2*i+1] = 0; } }
+
+// ---------- state machine ----------
+const S = { rest:{glow:.3, open:0, drop:0, warm:0}, searching:{glow:1, open:1, drop:1, warm:0}, found:{glow:.7, open:1, drop:.6, warm:0}, uncertain:{glow:.35, open:.6, drop:.5, warm:1} };
+let state = 'rest', cur = { glow:0, open:0, drop:0, warm:0 }, solid = 0, solidTarget = 0, pulse = 0, progress = 0;
+let formIdx = 0, formT0 = 0, stateT0 = 0, foundBurst = false, morphV = 0;
+function setState(s) {
+  if (state === s) return; state = s; stateT0 = now; foundBurst = false;
+  document.querySelectorAll('#states button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+  statusText = { rest:'Hviler', searching:'Leter i samlingen din …', found:'Funnet!', uncertain:'Fant ikke nok kort …' }[s];
+  if (s === 'searching') { formT0 = now; }
+  drawBackground();
+}
+document.querySelectorAll('#states button').forEach(b => b.onclick = () => { stopPlay(); setState(b.dataset.s); });
+const solidIn = document.getElementById('solid');
+solidIn.oninput = () => { solidTarget = +solidIn.value; };
+
+let playTimers = [];
+function stopPlay(){ playTimers.forEach(clearTimeout); playTimers = []; }
+document.getElementById('play').onclick = () => {
+  stopPlay(); progress = 0; solidIn.value = 1; solidTarget = 1; setState('rest');
+  const steps = [
+    [600, () => { solidTarget = 0; solidIn.value = 0; }],
+    [1500, () => { setState('searching'); statusText = 'Leser kommanderen …'; progress = .08; drawBackground(); }],
+    [4200, () => { statusText = 'Leter i samlingen din …'; progress = .24; drawBackground(); }],
+    [7600, () => { statusText = 'Legger opp ramp, kortrekk og fjerning …'; progress = .38; drawBackground(); }],
+    [10800, () => { statusText = 'Velger kortene …'; progress = .62; drawBackground(); }],
+    [14600, () => { statusText = 'Sjekker bracket og kombinasjoner …'; progress = .86; drawBackground(); }],
+    [17200, () => { progress = 1; setState('found'); }],
+    [21500, () => { setState('rest'); statusText = 'Utkastet er klart'; drawBackground(); }],
+  ];
+  steps.forEach(([ms, f]) => playTimers.push(setTimeout(f, ms)));
+};
+
+// ---------- loop ----------
+let now = 0, last = performance.now(), start = last;
+function frame(tms) {
+  const dt = Math.min(.033, (tms - last)/1000); last = tms; now = (tms - start)/1000;
+  const s = W/390;
+  // ease state values
+  const tgt = S[state]; for (const k in cur) cur[k] += (tgt[k] - cur[k]) * Math.min(1, dt*2.2);
+  solid += (solidTarget - solid) * Math.min(1, dt*1.6);
+  pulse *= Math.pow(.02, dt);
+  const fsM = now - stateT0;
+  const morphT = state === 'searching' ? 1 : state === 'uncertain' ? .75 : state === 'found' ? (fsM < 1.2 ? 1 : 0) : 0;
+  morphV += (morphT - morphV) * Math.min(1, dt * (morphT < morphV ? 1.4 : 1.8));
+
+  // pick the target for each particle
+  const t = reduce ? 0 : now;
+  const since = now - formT0;
+  if (state === 'searching' && !reduce && since > 3.2) { formIdx = (formIdx + 1) % formations.length; formT0 = now; }
+  const prevF = formations[(formIdx + formations.length - 1) % formations.length], curF = formations[formIdx];
+  const rot = t*.18;
+  const cr = Math.cos(rot), sr = Math.sin(rot);
+  const lensX = W*.5, lensY = H*.46;
+  const fs = now - stateT0;
+  if (state === 'found' && fs > .9 && !foundBurst) { foundBurst = true; pulse = 1; burst(); }
+
+  let stiff, damp, flow;
+  if (state === 'searching') { stiff = 5.5; damp = 2.6; flow = 260; }
+  else if (state === 'found') { stiff = fs < .9 ? 14 : 2; damp = fs < .9 ? 4.5 : 1.2; flow = fs < .9 ? 60 : 140; }
+  else if (state === 'uncertain') { stiff = 1.2; damp = 1.4; flow = 220; }
+  else { stiff = 9; damp = 4; flow = 40; }
+
+  const cx = flockCenter[0], cy = flockCenter[1];
+  for (let i = 0; i < N; i++) {
+    let tx, ty;
+    if (state === 'searching') {
+      const lag = R1[i]*1.1;                        // the wave: each bird turns a little after the one before
+      const k = Math.min(1, Math.max(0, (since - lag) / 1.4));
+      const e = k*k*(3-2*k);
+      const a = prevF(i, t), b = curF(i, t);
+      let x = a[0] + (b[0]-a[0])*e, y = a[1] + (b[1]-a[1])*e;
+      const xr = x*cr - y*sr*.35, yr = x*sr*.35 + y*cr;
+      tx = cx + xr*s*1.15; ty = cy + yr*s*1.15;
+    } else if (state === 'found') {
+      if (fs < .9) { const c = card(i); tx = cx + c[0]*s; ty = cy + c[1]*s; }
+      else { const q = symbolPt(i); tx = lensX + q[0]*s; ty = lensY + q[1]*s; }
+    } else if (state === 'uncertain') {
+      const a = formations[0](i, t*.3); tx = cx + a[0]*s*1.25; ty = cy + a[1]*s*1.25;
+    } else { // rest: tucked inside the island
+      const q = symbolPt(i); tx = lensX + q[0]*s; ty = lensY + q[1]*s;
+    }
+    const j = 2*i; let px = P[j], py = P[j+1];
+    // curl-ish flow field for the restless, liquid look
+    const nx = px/(90*s), ny = py/(90*s);
+    const fx = Math.sin(ny*1.7 + t*1.1 + R3[i]) + Math.cos(nx*.9 - t*.7)*.6;
+    const fy = Math.cos(nx*1.5 - t*.9 + R2[i]) - Math.sin(ny*.8 + t*.5)*.6;
+    let vx = V[j], vy = V[j+1];
+    vx += ((tx-px)*stiff - vx*damp + fx*flow*s) * dt;
+    vy += ((ty-py)*stiff - vy*damp + fy*flow*s) * dt;
+    if (reduce) { vx *= .5; vy *= .5; }
+    px += vx*dt; py += vy*dt;
+    P[j] = px; P[j+1] = py; V[j] = vx; V[j+1] = vy;
+    const sp = Math.hypot(vx, vy)/s;
+    const k4 = 4*i;
+    draw[k4] = px; draw[k4+1] = py; draw[k4+2] = sp;
+    // hidden while resting inside the lens; fully lit when flying
+    const vis = state === 'rest' ? .10 : (state === 'found' && fs > .9 ? Math.max(.12, 1 - (fs-.9)*.5) : 1);
+    draw[k4+3] = (.55 + .45*R3[i]) * vis;
+  }
+
+  // sparks (Harry Potter style): short-lived, fast, bright
+  const sp = []; sparks = sparks.filter(p => (p.life -= dt) > 0);
+  for (const p of sparks) { p.vx *= Math.pow(.25, dt); p.vy = p.vy*Math.pow(.25, dt) + 30*s*dt; p.x += p.vx*dt; p.y += p.vy*dt; sp.push(p.x, p.y, 900, Math.min(1, p.life*1.6)); }
+  // a spell stream: while searching, light pours from the drop into the flock
+  if (state === 'searching' && !reduce) for (let k = 0; k < 6; k++) { const a = Math.random()*TAU, r = 60*s; sparks.push({ x: lensX + Math.cos(a)*r, y: lensY + Math.sin(a)*r, vx: Math.cos(a)*(90+Math.random()*160)*s, vy: Math.sin(a)*(90+Math.random()*160)*s, life: .4 + Math.random()*.6 }); }
+
+  // --- render particles into trail buffer ---
+  const src = fx[fxIdx], dst = fx[1-fxIdx];
+  gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); gl.viewport(0, 0, W, H);
+  gl.disable(gl.BLEND);
+  gl.useProgram(fadeP); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, src.t);
+  gl.uniform1i(gl.getUniformLocation(fadeP, 't'), 0);
+  gl.uniform1f(gl.getUniformLocation(fadeP, 'k'), reduce ? 0 : (state === 'searching' ? .86 : .8));
+  drawQuad(fadeP);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.useProgram(ptP);
+  gl.uniform2f(gl.getUniformLocation(ptP, 'res'), W, H);
+  gl.uniform1f(gl.getUniformLocation(ptP, 'dpr'), DPR);
+  gl.uniform1f(gl.getUniformLocation(ptP, 'warm'), cur.warm);
+  gl.uniform1f(gl.getUniformLocation(ptP, 'hueShift'), t*.03);
+  const all = sp.length ? (() => { const a = new Float32Array(draw.length + sp.length); a.set(draw); a.set(sp, draw.length); return a; })() : draw;
+  gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf); gl.bufferData(gl.ARRAY_BUFFER, all, gl.DYNAMIC_DRAW);
+  const la = gl.getAttribLocation(ptP, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 4, gl.FLOAT, false, 0, 0);
+  gl.drawArrays(gl.POINTS, 0, all.length/4);
+  gl.disable(gl.BLEND);
+  fxIdx = 1 - fxIdx;
+
+  // --- composite ---
+  if (bgDirty) { gl.bindTexture(gl.TEXTURE_2D, bgTex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bg);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); bgDirty = false; }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
+  gl.useProgram(compP);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, bgTex);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, fx[fxIdx].t);
+  const U = n => gl.getUniformLocation(compP, n);
+  gl.uniform1i(U('bgT'), 0); gl.uniform1i(U('fxT'), 1);
+  gl.uniform2f(U('res'), W, H); gl.uniform1f(U('time'), t); gl.uniform1f(U('dpr'), DPR);
+  gl.uniform1f(U('solid'), solid); gl.uniform1f(U('open'), cur.open); gl.uniform1f(U('drop'), cur.drop);
+  gl.uniform1f(U('glow'), cur.glow); gl.uniform2f(U('orbC'), W*.5, H*.46); gl.uniform1f(U('morph'), morphV); gl.uniform1f(U('warm'), cur.warm); gl.uniform1f(U('pulse'), pulse);
+  drawQuad(compP);
+  requestAnimationFrame(frame);
+}
+function burst() { const s = W/390; const cx = flockCenter[0], cy = flockCenter[1];
+  for (let k = 0; k < 420; k++) { const a = Math.random()*TAU, v = (80 + Math.random()*420)*s;
+    sparks.push({ x: cx + (Math.random()-.5)*116*s, y: cy + (Math.random()-.5)*162*s, vx: Math.cos(a)*v, vy: Math.sin(a)*v, life: .6 + Math.random()*1.1 }); }
+  for (let i = 0; i < N; i++) { const j = 2*i; const dx = P[j]-cx, dy = P[j+1]-cy; const d = Math.hypot(dx,dy)+1; V[j] += dx/d*380*s*R2[i]; V[j+1] += dy/d*380*s*R2[i]; }
+}
+
+window.addEventListener('resize', resize);
+resize(); initParticles();
+window.__tutor = { setState, setSolid: v => { solidTarget = solid = v; solidIn.value = v; } };
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
