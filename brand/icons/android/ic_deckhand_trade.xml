@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deckhand glyph, generated from the brand kit. Tint with Icon(tint = …). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:pathData="M17.0,17.0h17.0a6.0,6.0 0 0 1 6.0,6.0v33.0a6.0,6.0 0 0 1 -6.0,6.0h-17.0a6.0,6.0 0 0 1 -6.0,-6.0v-33.0a6.0,6.0 0 0 1 6.0,-6.0z" android:strokeColor="#FF000000" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M66.0,38.0h17.0a6.0,6.0 0 0 1 6.0,6.0v33.0a6.0,6.0 0 0 1 -6.0,6.0h-17.0a6.0,6.0 0 0 1 -6.0,-6.0v-33.0a6.0,6.0 0 0 1 6.0,-6.0z" android:strokeColor="#FF000000" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M47 25h33l-8-8M53 75H20l8 8" android:strokeColor="#FF000000" android:strokeWidth="5.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M25 29c.7 5 3.8 8.2 9 9-5.2.8-8.3 4-9 9-.7-5-3.8-8.2-9-9 5.2-.8 8.3-4 9-9Zm50 24c.7 5 3.8 8.2 9 9-5.2.8-8.3 4-9 9-.7-5-3.8-8.2-9-9 5.2-.8 8.3-4 9-9Z" android:fillColor="#FF000000" />
+</vector>
