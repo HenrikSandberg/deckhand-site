@@ -30,7 +30,7 @@
 
 <main class="page">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 11 December 2026</p>
+  <p class="updated">Last updated: 18 December 2026</p>
 
   <div class="callout">
     <p style="margin-bottom:0">
@@ -102,6 +102,12 @@
     <li>
       <strong>open.er-api.com</strong> — daily currency exchange rates.
     </li>
+    <li>
+      <strong><a href="https://www.anthropic.com" rel="noopener">Anthropic</a></strong>
+      (Claude) — writes the answers of the optional AI advisor, only when you ask it a question. See
+      <a href="#ai-advisor">The AI advisor</a> below.
+      (<a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic's privacy policy</a>)
+    </li>
   </ul>
   <p>
     <strong>Usage Analytics:</strong> You can disable anonymized Firebase Analytics
@@ -109,6 +115,41 @@
     Deckhand never sends private purchase prices, emails, or advertising IDs to
     analytics, and never sells or brokers your personal data.
   </p>
+
+  <h2 id="ai-advisor">The AI advisor (optional)</h2>
+  <p>
+    Deck detail and card detail have an AI advisor that answers questions about
+    your decks and cards. It is <strong>off until you turn it on</strong>: the
+    first time you open it, Deckhand explains what is sent and asks. Nothing is
+    sent before you have turned it on and asked a question.
+  </p>
+  <ul>
+    <li>
+      <strong>What is sent when you ask:</strong> your question, the earlier
+      messages in the same open conversation, and the parts of your Deckhand
+      data the advisor needs to answer: the deck or card you asked about, your
+      deck lists, the cards you own and how many, and the results of games you
+      have logged. Your name, email address, <code>@handle</code>, purchase
+      prices and other players' profiles are not sent.
+    </li>
+    <li>
+      <strong>Who processes it:</strong> the question goes to Deckhand's own
+      server (Google Cloud Functions, <code>europe-west1</code>), which reads
+      your data and sends the request to Anthropic's Claude models. Anthropic
+      processes it to write the answer.
+    </li>
+    <li>
+      <strong>What Deckhand keeps:</strong> Deckhand does not store the
+      conversation. It disappears when you close the advisor. To enforce the
+      daily question limit, Deckhand stores how many questions you have asked
+      today and how large they were.
+    </li>
+    <li>
+      <strong>It never changes anything on its own.</strong> The advisor can
+      propose a change to a deck. Nothing happens unless you tap to apply it,
+      and then the app makes the change like any other edit you make yourself.
+    </li>
+  </ul>
 
   <h2>Camera</h2>
   <p>
