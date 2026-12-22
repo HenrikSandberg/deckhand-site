@@ -30,7 +30,7 @@
 
 <main class="page">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 18 December 2026</p>
+  <p class="updated">Last updated: 22 December 2026</p>
 
   <div class="callout">
     <p style="margin-bottom:0">
@@ -104,9 +104,14 @@
     </li>
     <li>
       <strong><a href="https://www.anthropic.com" rel="noopener">Anthropic</a></strong>
-      (Claude) — writes the answers of the optional AI advisor, only when you ask it a question. See
-      <a href="#ai-advisor">The AI advisor</a> below.
+      (Claude) — writes the answers of the optional AI advisor and of Tutor, only when you use them. See
+      <a href="#ai-advisor">The AI advisor</a> and <a href="#tutor">Tutor</a> below.
       (<a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic's privacy policy</a>)
+    </li>
+    <li>
+      <strong><a href="https://commanderspellbook.com" rel="noopener">Commander Spellbook</a></strong>
+      — finds combos when Tutor builds or reviews a deck. It receives the names of the cards in the
+      deck, and nothing about you.
     </li>
   </ul>
   <p>
@@ -148,6 +153,45 @@
       <strong>It never changes anything on its own.</strong> The advisor can
       propose a change to a deck. Nothing happens unless you tap to apply it,
       and then the app makes the change like any other edit you make yourself.
+    </li>
+  </ul>
+
+  <h2 id="tutor">Tutor (optional)</h2>
+  <p>
+    Tutor is Deckhand's AI deckbuilder. It builds Commander decks, reviews decks
+    you already have, gives tips from the games you have logged and finds cards
+    your friends have to trade. Nothing is sent before you use one of these, and
+    the review, the tips and the trade ideas each say first what is sent.
+  </p>
+  <ul>
+    <li>
+      <strong>What is sent when you use it:</strong> the commander, strategy and
+      choices you enter; for a review, the deck and matching cards from your
+      collection or that friends have to trade; for tips, statistics from your
+      logged games and your decks; for trade ideas, your decks and the cards.
+      Your name, email address and <code>@handle</code> are not sent. Neither
+      are the names of your friends or of the people you play with.
+    </li>
+    <li>
+      <strong>Who processes it:</strong> Deckhand's own server (Google Cloud
+      Functions, <code>europe-west1</code>) reads your data and sends the
+      request to Anthropic's Claude models.
+    </li>
+    <li>
+      <strong>What Deckhand keeps:</strong> Tutor's latest results and how much
+      of your monthly quota you have used are stored in your account. They are
+      deleted with your account.
+    </li>
+    <li>
+      <strong>It never changes anything on its own.</strong> A deck changes only
+      when you choose the swaps and tap to make them.
+    </li>
+    <li>
+      <strong>Siri, Shortcuts and assistants:</strong> if you ask about a deck
+      through Siri, Shortcuts or an assistant on your device, the question goes
+      through the AI advisor above, and only if you have turned it on. The
+      answer is returned to the assistant you asked.
+      An assistant you have given access can also read the names, formats and commanders of your decks.
     </li>
   </ul>
 
