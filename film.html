@@ -4,7 +4,7 @@
 <!-- Built by film/build.mjs in Deckhand-Android. Change the sources there, not this file. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://cards.scryfall.io; connect-src https://deckhand-app.web.app">
 <title>Deckhand</title>
 <style>
 :root{color-scheme:dark}
@@ -458,6 +458,65 @@ function paintAtlas(gl, program, drawQuad) {
   return { atlas, paint, finish };
 }
 
+// The real cards: whole cards from Scryfall, with artist and copyright on them. The apps fetch them when the tour opens,
+// and until they are here, or without a network, the drawn cards do the job alone.
+//
+// The build also writes this list to web/public/film-cards.json, which the apps read first. So the cards can be changed
+// by deploying the web app. Keep the order and the number, stay with Magic's own worlds, and note what Scryfall asked for
+// each card in dollars that day. The apps know the prices of the cards they were built with, and show none
+// for new ones. The pack is counted up in the apps' own words, so it only changes with a new version of the apps.
+const REAL_CARDS = [
+  // The hand on the import page, from the left
+  ["86a3866e-68a8-402c-baf0-1908e98e3995", "Lyra, Archangel of Dawn", "Reality Fracture", 1.37],
+  ["7a87f8bc-1b3e-4cb2-9343-5f008e942411", "Force of Will", "Secrets of Strixhaven Mystical Archive", 67.22],
+  ["2cac144f-fa8a-4f04-9007-f7b7ab27a4b3", "Shipwreck Marsh", "Reality Fracture", 1.9],
+  ["7454e0cc-98c2-48a1-b2c9-49908d2aedcc", "Sol Ring", "Commander Masters", 9.52],
+  ["047b4e1e-d9cb-4e6b-a1e4-bc5366ee0a23", "Overgrown Farmland", "Reality Fracture", 1.07],
+  ["7037f57a-ca89-41bd-bf7f-2f54593c0f48", "Cyclonic Rift", "Secrets of Strixhaven Mystical Archive", 37.17],
+  ["40cb22c8-cb03-45c9-bb0e-b8cabdcc43cd", "Chandra, Torch of Defiance", "Reality Fracture", 1.73],
+  // The three that are scanned
+  ["6672f025-525d-41ca-bd81-d4029e04f5f2", "Birds of Paradise", "Foundations Commander", 9.01],
+  ["043b2d30-a40f-4d47-933b-80544512f9c2", "Rhystic Study", "Wilds of Eldraine: Enchanting Tales", 85.02],
+  ["db68c546-aca8-45d0-bf45-15b951ce66e5", "Vampiric Tutor", "Secrets of Strixhaven Mystical Archive", 56.36],
+  // The commanders Tutor offers, the chosen one first
+  ["a7ad622a-42ff-48fa-ae95-12e0a5bd9387", "Uldaros Theorix", "Reality Fracture", 1.55],
+  ["1ae63298-f198-4304-acca-d867835130d4", "Salinae, the Ocean Mother", "Nauctis: The Sunken Realm", 41.97],
+  ["2d6ff182-a853-4898-895b-072c89324ca7", "Kwia Vigorbloom", "Reality Fracture", 3.09],
+  ["d0d33d52-3d28-4635-b985-51e126289259", "Atraxa, Praetors' Voice", "Double Masters", 26.59],
+  ["767ff9fa-4e7f-421a-b911-45186b520ae1", "Prismari, the Inspiration", "Secrets of Strixhaven", 3.73],
+  // Only in the library and on the wall of prices
+  ["5079439a-9acc-4460-bf75-f33400a318d3", "Abyssal Lotus", "Nauctis: The Sunken Realm", 68.31],
+  ["44d033bb-4027-43d1-9ade-8c8ded1efaa6", "Ring of Unity", "Nauctis: The Sunken Realm", 43.97],
+  ["d71d250f-c0e0-44b2-877c-76f3bcab4f34", "The Echoverse Fulcrum", "Reality Fracture", 1.09],
+  ["5d24978d-05e2-4417-8d4b-3ffd688b1f24", "Shimmering Citadel", "Nauctis: The Sunken Realm", 0.0],
+  // The example pack, the best one last. Its prices are also in OnboardingScenes.kt and .swift
+  ["f49be090-c745-40e5-bc1c-605b8d98acdf", "Sphinx's Approach", "Reality Fracture", 0.8],
+  ["9c334530-0880-46b5-a358-9603eee3cecf", "Geist of Saint Thalia", "Reality Fracture", 1.23],
+  ["ec454979-3839-4be3-a34a-9d25482948ba", "Darklight Phoenix", "Reality Fracture", 2.86],
+  ["c3ff8dd3-88a8-49dc-a59b-e2748680623c", "Emrakul, the Exigent Doom", "Reality Fracture", 8.29],
+  ["20bb8c55-4b0b-425f-8201-b54fa2fdde86", "The Theorist, Jace Beleren", "Reality Fracture", 36.15],
+];
+const REAL_W = 400, REAL_H = 558, REAL_COLS = 6, REAL_ROWS = 4;
+const REAL_HAND = 0, REAL_SCAN = 7, REAL_COMMANDER = 10, REAL_PACK = 19;
+
+/** Fetches the real cards one by one and hands each to the film. Gives up quietly. */
+async function fetchRealCards(film) {
+  const built = REAL_CARDS.map(c => c[0]); let ids = built;
+  try {
+    const answer = await fetch('https://deckhand-app.web.app/film-cards.json', { signal: AbortSignal.timeout?.(4000), credentials: 'omit' });
+    const list = (await answer.json()).cards.map(c => String(c.id));
+    if (list.length === built.length && list.every(id => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id))) ids = list.map((id, i) => i < REAL_PACK ? id : built[i]);
+  } catch { /* The list from the build is good enough. */ }
+  const canvas = Object.assign(document.createElement('canvas'), { width: REAL_W, height: REAL_H }), g = canvas.getContext('2d', { willReadFrequently: true });
+  g.imageSmoothingQuality = 'high';
+  const one = async (id, cell) => {
+    const image = new Image(); image.crossOrigin = 'anonymous'; image.src = `https://cards.scryfall.io/grid/front/${id[0]}/${id[1]}/${id}.webp`;
+    await image.decode(); g.drawImage(image, 0, 0, REAL_W, REAL_H); film.putReal(cell, canvas, id === built[cell]);
+  };
+  await Promise.allSettled(ids.map(one));
+  film.showReal();
+}
+
 // Shaders for the film. World space has its origin in the middle of the glass, one
 // unit is 100 design units (the width of the glass card), and +z points at the viewer.
 const FULL_VERT = `#version 300 es
@@ -505,10 +564,10 @@ layout(location=1) in vec4 iPos;   // xyz, scale
 layout(location=2) in vec4 iTurn;  // quaternion
 layout(location=3) in vec4 iLook;  // cell, alpha, dissolve, bend
 layout(location=4) in vec4 iGlow;  // rgb, foil
-layout(location=5) in vec2 iCrop;  // part of the height, for the torn pack
+layout(location=5) in vec4 iCrop;  // part of the height, for the torn pack; the real card, and how much of it shows
 ${CAMERA_GLSL}
 uniform float uTime,uFocus;
-out vec2 vUv;out vec3 vPos,vNor;out vec4 vLook,vGlow;out float vBlur,vFog;
+out vec2 vUv,vReal;out vec3 vPos,vNor;out vec4 vLook,vGlow;out float vBlur,vFog;
 vec3 turn(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void main(){
   vec2 g=vec2(aGrid.x,mix(iCrop.x,iCrop.y,aGrid.y));vec2 p=(g-.5)*vec2(1.,1.4);
@@ -517,7 +576,7 @@ void main(){
   float z=b*(p.x*p.x*1.1-.1)+fl*b*p.x*2.+b*.5*p.x*p.y;
   vec3 n=normalize(vec3(-(2.2*b*p.x+fl*b*2.+b*.5*p.y),-(b*.5*p.x),1.));
   vec3 w=iPos.xyz+turn(iTurn,vec3(p,z)*iPos.w);
-  vPos=w;vNor=turn(iTurn,n);vUv=g;vLook=iLook;vGlow=iGlow;
+  vPos=w;vNor=turn(iTurn,n);vUv=g;vLook=iLook;vGlow=iGlow;vReal=iCrop.zw;
   gl_Position=project(w);float d=gl_Position.w;
   vBlur=clamp(abs(1./d-1./uFocus)*uFocus*1.15-.10,0.,1.6);vFog=1.-exp(-max(d-uDist-.3,0.)*.23);
   vLook.y*=smoothstep(.9,2.2,d);
@@ -526,8 +585,8 @@ void main(){
 const CARD_FRAG = `#version 300 es
 precision highp float;
 #define OCT 3
-in vec2 vUv;in vec3 vPos,vNor;in vec4 vLook,vGlow;in float vBlur,vFog;out vec4 o;
-uniform sampler2D uAtlas;uniform bool uCore;uniform vec3 uEye,uFogC;uniform float uTime;uniform vec4 uLight[5];uniform vec3 uLightC[5];
+in vec2 vUv,vReal;in vec3 vPos,vNor;in vec4 vLook,vGlow;in float vBlur,vFog;out vec4 o;
+uniform sampler2D uAtlas,uReal;uniform bool uCore;uniform vec3 uEye,uFogC;uniform float uTime;uniform vec4 uLight[5];uniform vec3 uLightC[5];
 ${NOISE_GLSL}${RAMP_GLSL}
 void main(){
   bool front=gl_FrontFacing;float cell=floor(vLook.x+.5);bool foilPack=cell>7.5&&cell<8.5;
@@ -543,12 +602,18 @@ void main(){
   vec2 c0=vec2(mod(cell,4.),floor(cell/4.)),lo=vec2(.004,.003);
   vec2 tuv=(c0+clamp(uv,lo,1.-lo))/vec2(4.,3.);
   float grad=log2(max(px*512.,1.)),lod=max(grad-.6,vBlur*4.3);
-  vec4 leaf=textureLod(uAtlas,tuv,min(lod,5.));vec3 tex=leaf.rgb;tex=tex*tex*(tex*.3+.7);float metal=leaf.a;
+  vec4 leaf=textureLod(uAtlas,tuv,min(lod,5.));vec3 tex=leaf.rgb;tex=tex*tex*(tex*.3+.7);float metal=leaf.a,real=0.,seam=0.;
+  // A drawn card can turn into a real one: a line of light runs up it and leaves the printed card behind.
+  if(front&&vReal.y>0.){
+    float k=uv.y*.8+.2*noise(uv*vec2(7.,9.)),m=vReal.y*1.16-.08;real=smoothstep(m+.03,m-.03,k);seam=smoothstep(.10,0.,abs(k-m))*step(vReal.y,.999);
+    float n=floor(vReal.x+.5);vec2 rc=vec2(mod(n,6.),floor(n/6.+.01)),ruv=(rc+clamp(vec2(uv.x,1.-uv.y),lo,1.-lo))/vec2(6.,4.);
+    vec3 print=textureLod(uReal,ruv,min(max(lod-.25,0.),5.)).rgb;print=print*print*(print*.3+.7);tex=mix(tex,print,real);metal*=1.-real;
+  }
   vec3 n=normalize(vNor)*(front?1.:-1.),v=normalize(uEye-vPos);
   float lum=dot(tex,vec3(.3,.6,.1));
   // A cool key from above, the glass in the middle, and every spell in the air.
   vec3 key=normalize(vec3(-.45,.75,.65));float kd=max(dot(n,key),0.);
-  vec3 lit=tex*(vec3(.20,.22,.32)+vec3(.78,.86,1.)*kd*1.05);
+  vec3 lit=tex*mix(vec3(.20,.22,.32)+vec3(.78,.86,1.)*kd*1.05,vec3(.34)+vec3(.74)*kd,real);
   float gloss=pow(max(dot(n,normalize(key+v)),0.),46.);
   vec3 spec=vec3(.85,.95,1.)*gloss*.55;
   for(int i=0;i<5;i++){vec3 l=uLight[i].xyz-vPos;float q=dot(l,l);l/=sqrt(q);float at=uLight[i].w/(1.+q*.75);
@@ -559,13 +624,13 @@ void main(){
   vec3 film=ramp(view*2.3+(uv.x*.8+uv.y)*.85+uTime*.03);
   float grain=.6+.4*noise(uv*vec2(70.,98.));
   float foil=vGlow.a*(.25+.75*smoothstep(.05,.6,lum))*grain*pow(1.-abs(view-.72),4.);
-  lit+=film*foil*(.42+1.6*gloss);
+  lit+=film*foil*(.42+1.6*gloss)*(1.-.8*real);
   // The gilding is dull until it turns towards a light, and then it flares.
   lit=mix(lit,tex*(.55+1.1*kd)+film*(.10+.9*pow(1.-abs(view-.86),6.)),metal*.85);spec*=.75+1.5*metal;
   // The metal edge catches the light.
   float rim=smoothstep(.020,.004,abs(d+.026))*(1.-smoothstep(0.,.5,vBlur));if(foilPack)rim=0.;
   lit+=(film*.7+.25)*rim*(.10+.9*pow(1.-abs(view),1.5)+gloss*1.5);
-  vec3 c=lit+spec*(1.-.5*vBlur);
+  vec3 c=lit+spec*(1.-.5*vBlur)*(1.-.5*real)+vec3(.16,.55,.52)*seam*seam;
   // Charged with magic: light runs over the face and gathers at the edge.
   float g=max(vGlow.r,max(vGlow.g,vGlow.b));
   if(g>.002){float run=pow(noise(uv*vec2(4.,5.)+vec2(0,-uTime*1.6)),3.)*1.8;c+=vGlow.rgb*(.10+run*.55+.95*smoothstep(-.10,.0,d)+tex*.6);}
@@ -798,7 +863,7 @@ class Film {
     this.sparks = { n: 0, p: new Float32Array(SPARKS * 3), v: new Float32Array(SPARKS * 3), c: new Float32Array(SPARKS * 3), m: new Float32Array(SPARKS * 5) };
     this.cards = Array.from({ length: COUNT + 2 }, (_, i) => ({
       i, cell: i < COUNT ? FRONTS[i % FRONTS.length] : PACK, r1: this.rand(i, 1), r2: this.rand(i, 2), r3: this.rand(i, 3),
-      x: 0, y: 0, z: -9, vx: 0, vy: 0, vz: 0, q: [0, 0, 0, 1], s: 0, a: 0, dis: 0, bend: 0, foil: .4, g: [0, 0, 0], phase: 0, spent: null, crop: [0, 1], d: 0,
+      x: 0, y: 0, z: -9, vx: 0, vy: 0, vz: 0, q: [0, 0, 0, 1], s: 0, a: 0, dis: 0, bend: 0, foil: .4, g: [0, 0, 0], phase: 0, spent: null, crop: [0, 1], d: 0, real: 0, turned: 0,
     }));
     this.cards[COUNT].crop = [0, .87]; this.cards[COUNT + 1].crop = [.87, 1];
     this.dust = Array.from({ length: 110 }, (_, i) => [this.rand(i, 5), this.rand(i, 6), this.rand(i, 7), this.rand(i, 8)]);
@@ -839,7 +904,7 @@ class Film {
     this.quad = this.mesh(1, 1, -1); this.strip = this.mesh(48, 1, -1);
     // The ribbon's first number runs along the curve from 0 to 1, and the other across it.
     { const gl = this.gl, v = []; for (let y = 0; y < 2; y++) for (let x = 0; x <= 48; x++) v.push(x / 48, y * 2 - 1); gl.bindVertexArray(this.strip.vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); }
-    this.cardMesh = this.instanced(this.mesh(8, 8, 0), [4, 4, 4, 4, 2], COUNT + 2);
+    this.cardMesh = this.instanced(this.mesh(8, 8, 0), [4, 4, 4, 4, 4], COUNT + 2);
     this.sparkMesh = this.instanced(this.mesh(1, 1, -1), [4, 4, 4], SPARKS + 110);
     this.p = {
       art: this.program(FULL_VERT, ART_FRAG), copy: this.program(FULL_VERT, COPY_FRAG), sky: this.program(FULL_VERT, SKY_FRAG),
@@ -853,6 +918,31 @@ class Film {
   async paint(pause, progress) {
     for (let i = 0; i < 12; i++) { this.painter.paint(i); progress?.((i + 1) / 12); await pause(); }
     this.painter.finish(); this.atlas = this.painter.atlas;
+  }
+  /** Takes one real card, drawn on a canvas. `known` says that the host knows its price. */
+  putReal(cell, canvas, known = true) {
+    const gl = this.gl; if (gl.isContextLost()) return;
+    if (!this.real) { this.real = gl.createTexture(); this.realCells = new Map(); this.bind(this.real); gl.texStorage2D(gl.TEXTURE_2D, 6, gl.RGBA8, REAL_W * REAL_COLS, REAL_H * REAL_ROWS); }
+    this.bind(this.real); gl.texSubImage2D(gl.TEXTURE_2D, 0, cell % REAL_COLS * REAL_W, Math.floor(cell / REAL_COLS) * REAL_H, gl.RGBA, gl.UNSIGNED_BYTE, canvas); this.realCells.set(cell, known);
+  }
+  /** All the real cards that are coming are here. */
+  showReal() {
+    const gl = this.gl; if (!this.real || gl.isContextLost()) return; this.bind(this.real); gl.generateMipmap(gl.TEXTURE_2D);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    const ani = gl.getExtension('EXT_texture_filter_anisotropic'); if (ani) gl.texParameterf(gl.TEXTURE_2D, ani.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    this.realOn = true;
+  }
+  /** A real card rests in front of the glass, so it can be read. A drawn one lies inside it. */
+  get showing() { return this.realOn ? .08 : -.05; }
+  /** The real card behind each price on the wall: all but the pack, and the one that has no price yet. */
+  wallOf(i) { return (i * 11 + (i / 6 | 0) * 5) % (REAL_PACK - 1); }
+  /** Which real card this one is, or -1. Your own cards are real; the magic keeps to the drawn ones. */
+  realOf(i) {
+    if (!this.realOn || i >= COUNT) return -1; const t = this.sceneT; let n = -1;
+    if (this.scene === 'cards') n = t < .35 + (i < 7 ? i * .10 : (i % 9) * .09) ? -1 : i < 7 ? REAL_HAND + i : i < 10 ? REAL_SCAN + i - 7 : (i * 5 + (i / 5 | 0) * 4) % REAL_CARDS.length;
+    else if (this.scene === 'packs') { const k = PULLS.findIndex(p => p.card === i); n = k >= 0 ? REAL_PACK + k : this.wallOf(i); }
+    else if (this.scene === 'tutor' && this.beat === 0 && i < 5 && t > .3 + i * .10) n = REAL_COMMANDER + i;
+    return this.realCells.has(n) ? n : -1;
   }
   fill() { const gl = this.gl; gl.bindVertexArray(this.quad.vao); gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0); }
 
@@ -1114,7 +1204,7 @@ class Film {
       else if (q < SCAN_EACH * .72) { o.z = 1.0; o.s = .98; o.y = .02; o.yaw = (1 - easeOut(q / .38)) * Math.PI * 1.6; o.pitch = .06 * Math.sin(T * 3); o.g = best ? [.9, .5, .12] : [.05, .3, .3]; }
       else if (best) {
         if (this.beat === 2) { o.z = 1.9; o.s = 1; o.yaw = .42 * Math.sin(this.beatT * 1.1); o.pitch = .10 * Math.sin(this.beatT * .9); o.g = [.32, .18, .05]; o.k = 22; }
-        else { o.z = -.05; o.s = p.s; o.yaw = .05 * Math.sin(T); o.g = [.10, .055, .012]; }
+        else { o.z = this.showing; o.s = p.s; o.yaw = .05 * Math.sin(T); o.g = [.10, .055, .012]; }
       } else { const f = Math.min(1, this.hx / 1.78); o.x = p.x * f; o.y = p.y; o.z = -.25 - (p.s < .8 ? .3 : 0) - (this.beat === 2 ? 1 : 0); o.s = p.s * Math.max(f, .8); o.roll = p.tilt; o.yaw = -p.x * .16; o.y += .03 * Math.sin(T * 1.3 + i); }
     } else if (this.scene === 'score') {
       if (i < 16 && this.beat === 0) {
@@ -1125,7 +1215,7 @@ class Film {
       if (this.beat === 0) {
         if (i < 5) { // Choosing a commander: five in an arc, and one steps forward into the glass
           const n = i === 0 ? 0 : [-2, -1, 1, 2][i - 1], q = this.beatT - 1.5; o.x = n * .74 * Math.min(1, this.hx / 1.6); o.y = .10 * Math.abs(n) * -1; o.z = 1 - Math.abs(n) * .5; o.yaw = -n * .28; o.s = .86; o.foil = .8;
-          if (i === 0) { const g = step(0, 1, q); o.z = mix(1, -.05, g); o.s = mix(.95, .93, g); o.yaw = g * TAU; o.g = [.10 * g, .055 * g, .012 * g]; if (q >= 1) { o.yaw = 0; } }
+          if (i === 0) { const g = step(0, 1, q); o.z = mix(1, this.showing, g); o.s = mix(.95, .93, g); o.yaw = g * TAU; o.g = [.10 * g, .055 * g, .012 * g]; if (q >= 1) { o.yaw = 0; } }
           else if (q > 0) { o.z -= 1.6 * step(0, 1, q); o.y -= .1; o.x *= 1 + .35 * step(0, 1, q); }
         } else this.far(c, o);
       } else if (this.beat === 1) {
@@ -1197,6 +1287,8 @@ class Film {
       : [cy * sp * cr + sy * cp * sr, sy * cp * cr - cy * sp * sr, cy * cp * sr - sy * sp * cr, cy * cp * cr + sy * sp * sr];
     const sign = q[0] * t[0] + q[1] * t[1] + q[2] * t[2] + q[3] * t[3] < 0 ? -1 : 1; let l = 0; for (let j = 0; j < 4; j++) { q[j] += (t[j] * sign - q[j]) * (o.snap ? 1 : e); l += q[j] * q[j]; } l = Math.sqrt(l); for (let j = 0; j < 4; j++) q[j] /= l;
     c.s += (o.s - c.s) * e; c.a += (o.a - c.a) * (1 - Math.exp(-dt * 9)); c.bend = o.bend + clamp(c.vx * .05, -.3, .3); c.foil = o.foil;
+    const real = this.realOf(c.i); if (real >= 0 && c.turned <= 0) c.real = real;
+    c.turned = o.snap || c.a < .05 ? +(real >= 0 && real === c.real) : clamp(c.turned + (real >= 0 && real === c.real ? dt / .75 : -dt / .4));
     for (let j = 0; j < 3; j++) c.g[j] += ((o.g ? o.g[j] : 0) - c.g[j]) * (1 - Math.exp(-dt * 10));
   }
 
@@ -1297,8 +1389,8 @@ class Film {
   }
   drawCards(list) {
     if (!list.length) return; const gl = this.gl, M = this.cardMesh, d = M.data; let j = 0;
-    for (const c of list) { d[j++] = c.x; d[j++] = c.y; d[j++] = c.z; d[j++] = c.s; for (let k = 0; k < 4; k++) d[j++] = c.q[k]; d[j++] = c.cell; d[j++] = c.a; d[j++] = c.dis; d[j++] = c.bend; for (let k = 0; k < 3; k++) d[j++] = c.g[k]; d[j++] = c.foil; d[j++] = c.crop[0]; d[j++] = c.crop[1]; }
-    const u = this.use(this.p.card); this.bind(this.atlas); const m = this.cam, D = this.dist; gl.uniform3f(u.uEye, m[2] * D, m[5] * D, m[8] * D);
+    for (const c of list) { d[j++] = c.x; d[j++] = c.y; d[j++] = c.z; d[j++] = c.s; for (let k = 0; k < 4; k++) d[j++] = c.q[k]; d[j++] = c.cell; d[j++] = c.a; d[j++] = c.dis; d[j++] = c.bend; for (let k = 0; k < 3; k++) d[j++] = c.g[k]; d[j++] = c.foil; d[j++] = c.crop[0]; d[j++] = c.crop[1]; d[j++] = c.real; d[j++] = c.turned; }
+    const u = this.use(this.p.card); this.bind(this.real || this.atlas, 1); gl.uniform1i(u.uReal, 1); gl.uniform1i(u.uAtlas, 0); this.bind(this.atlas); const m = this.cam, D = this.dist; gl.uniform3f(u.uEye, m[2] * D, m[5] * D, m[8] * D);
     gl.uniform3f(u.uFogC, .008 + this.sky.a[0] * .10, .012 + this.sky.a[1] * .10, .035 + this.sky.a[2] * .12); gl.uniform4fv(u.uLight, this.lightData.p); gl.uniform3fv(u.uLightC, this.lightData.c);
     gl.bindVertexArray(M.vao); gl.bindBuffer(gl.ARRAY_BUFFER, M.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d, 0, j); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     for (const core of [true, false]) { gl.uniform1i(u.uCore, core ? 1 : 0); gl.depthMask(core); gl.drawElementsInstanced(gl.TRIANGLES, M.count, gl.UNSIGNED_SHORT, 0, list.length); }
@@ -1361,7 +1453,8 @@ class Film {
 //   cardsIn   the library has cards; `bringing`: they are on their way in
 //   still     one still picture per page (Reduce Motion, or a hot phone); `saving`: fewer frames and pixels
 //   paused    something covers the film
-//   you, code, prices, wall   words and formatted prices shown in the picture
+//   you, code, prices   words and formatted prices shown in the picture
+//   wall      what the first 18 cards in cards.js cost, formatted
 // `film.row(n)` plays out row n, `film.tap(x, y)` casts a spell or tears the pack, and `film.finale()` ends it.
 //
 // The host hears back through `DeckhandFilm.post(type, number)` (Android), a `film` message handler (WebKit) or
@@ -1458,12 +1551,13 @@ const wall = [];
 for (let i = 6; i < 52; i += 2) {
   if (PULLS.some(p => p.card === i)) continue;
   const t = tag('price wall', '', () => {
-    if (!is('packs')) return null;
+    // A card that came after the app was built has no price here.
+    if (!is('packs') || film.realCells?.get(film.wallOf(i)) === false) return null;
     const c = film.cards[i], S = film.slot, q = film.toScreen([c.x, c.y - .45, c.z]), dx = Math.abs(q.x - S.x) / S.unit, dy = Math.abs(q.y - S.y) / S.unit;
     if (c.a < .6 || c.z < -6.5 || q.x < 34 || q.x > innerWidth - 34 || q.y > S.y + 118 * S.unit || q.y < S.y - 125 * S.unit) return null;
     return film.scanned && dy < 100 || dx < 85 && dy < 110 ? null : [c.x, c.y - .45, c.z, .7, 1.35];
   });
-  t.price = i / 2 % 10; wall.push(t);
+  t.card = film => film.wallOf(i); wall.push(t);
 }
 const seats = ['Ada', 'Jo', '', 'Sam'].map((n, i) => tag('seat' + (i === 2 ? ' you' : ''), `<b>40</b><span>${n}</span>`, () => is('score') && film.beat === 0 ? [SEATS[i].x * film.fit, SEATS[i].y * film.fit, .2, film.life[i] > 0 ? 1 : .6, .95] : null));
 const mine = tag('score', '<b>1612</b><small>Commander</small>', () => is('score') ? [0, 0, .1, 1, .95] : null);
@@ -1480,7 +1574,7 @@ function write() {
   seats[2].el.querySelector('span').textContent = you; code.el.querySelector('small').textContent = state.code || 'Code';
   ['1. Ada', '2. ' + you, '3. Jo'].forEach((n, i) => (ranks[i].el.textContent = n));
   prices.forEach((t, i) => (t.el.textContent = state.prices?.[i] ?? ''));
-  wall.forEach(t => (t.el.textContent = state.wall?.[t.price] ?? ''));
+  wall.forEach(t => (t.el.textContent = state.wall?.[t.card(film)] ?? ''));
 }
 function count(el, from, to, ms) {
   if (state.still) { el.textContent = to; return; }
@@ -1549,6 +1643,8 @@ async function start() {
   if (film.gl.isContextLost()) return;
   ready = true; Object.assign(api, { tick, film });
   if (state.page) show({}); post('ready');
+  // Only the apps show pages with your own cards. The web pages have the storm, and fetch nothing.
+  if (window.DeckhandFilm || window.webkit?.messageHandlers?.film) fetchRealCards(film).then(() => { if (state.still && film.realOn) settle(1.2); });
   addEventListener('resize', () => { fit(); place(); if (state.still) settle(0); });
   document.addEventListener('visibilitychange', wake);
 }
