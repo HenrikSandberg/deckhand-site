@@ -778,6 +778,8 @@ const PULLS = [
   { card: 2, x: -1.34, y: -.10, s: .72, tilt: .23 }, { card: 3, x: 1.34, y: -.10, s: .72, tilt: -.23 },
   { card: 5, x: -.97, y: -.04, s: .84, tilt: .10 }, { card: 7, x: .97, y: -.04, s: .84, tilt: -.10 }, { card: 0, x: 0, y: 0, s: .93, tilt: 0 },
 ];
+/** When the point of light the film opens with bursts. */
+const BANG = 1.25;
 const TEAR = 1.5, SCAN_FIRST = 2.0, SCAN_EACH = 1.05;
 
 class Film {
@@ -789,8 +791,8 @@ class Film {
     this.time = 0; this.sceneT = 0; this.beatT = 0; this.scene = 'welcome'; this.beat = 0;
     this.spells = []; this.rings = []; this.flash = 0; this.shake = 0; this.lamp = { x: 0, y: 0, z: 0, c: [0, 0, 0], a: 0 };
     this.lean = { x: 0, y: 0, tx: 0, ty: 0 }; this.travel = null; this.dist = DIST; this.close = 0;
-    this.slot = { x: 0, y: 0, unit: 1, tx: 0, ty: 0, tu: 1, set: false }; this.scrim = 0; this.scrimTo = 0; this.fade = 0;
-    this.glass = { from: FORM.drop, to: FORM.drop, pour: 1, since: 0, glow: 0, flow: 0, drop: 0, pulse: 0, presence: 0 };
+    this.slot = { x: 0, y: 0, unit: 1, tx: 0, ty: 0, tu: 1, set: false }; this.scrim = 0; this.scrimTo = 0; this.fade = 1;
+    this.glass = { from: FORM.orb, to: FORM.orb, pour: 1, since: 0, glow: 0, flow: 0, drop: 0, pulse: 0, presence: 0 };
     this.sky = { a: [.04, .35, .42], b: [.16, .07, .45], whirl: 1, rays: .5, burst: 0 };
     this.scale = 0; this.intro = true; this.sparkAt = 0; this.nextSpell = 0;
     this.sparks = { n: 0, p: new Float32Array(SPARKS * 3), v: new Float32Array(SPARKS * 3), c: new Float32Array(SPARKS * 3), m: new Float32Array(SPARKS * 5) };
@@ -921,7 +923,8 @@ class Film {
     this.spells.push(s); if (this.spells.length > 14) this.spells.splice(this.spells.findIndex(x => !x.steady), 1); return s;
   }
   along(p, t) { const s = 1 - t; return [0, 1, 2].map(i => p[0][i] * s ** 3 + 3 * p[1][i] * s * s * t + 3 * p[2][i] * s * t * t + p[3][i] * t ** 3); }
-  ring(at, color, size = 1.4, time = .8, turn = null) { this.rings.push({ at, color, size, time, t: 0, turn }); }
+  /** `from` is the share of its size a ring starts with. A great ring that starts whole is only a blur of light. */
+  ring(at, color, size = 1.4, time = .8, turn = null, from = 1) { this.rings.push({ at, color, size, time, t: 0, turn, from }); }
   spark(p, v, c, size, life, drag = 1.6, fall = .5, stretch = 1.4) {
     const s = this.sparks, i = this.sparkAt = (this.sparkAt + 1) % SPARKS; s.n = Math.min(SPARKS, s.n + 1);
     s.p.set(p, i * 3); s.v.set(v, i * 3); s.c.set(c, i * 3); s.m.set([life, life, size, drag, fall], i * 5); s.stretch = stretch;
@@ -994,7 +997,8 @@ class Film {
   direct(dt) {
     const t = this.sceneT, H = this.hooks;
     if (this.scene === 'welcome') {
-      if (this.intro && t > .85 && !this.introHit) { this.introHit = true; this.flash = .8; this.shake = .9; this.glass.pulse = 1; this.burst([0, 0, 0], [.4, 1.5, 1.45], 190, 5); this.ring([0, 0, -.2], [.4, 1.5, 1.45], 3.6, 1.3); this.lamp = { x: 0, y: 0, z: .6, c: [.5, 1.6, 1.5], a: 5 }; this.nextSpell = 3; }
+      if (this.intro && t < BANG) this.gatherLight(dt, t / BANG);
+      if (this.intro && t >= BANG && !this.introHit) this.bang();
       if (t > this.nextSpell) {
         this.nextSpell = t + 1.9;
         const near = this.cards.filter(c => c.i < COUNT && !c.spent && c.a > .8 && c.z > -5 && c.z < .6 && Math.abs(c.x) < this.hx * 1.5 && c.y > -1.4 && c.y < this.up && Math.hypot(c.x, c.y) > .8);
@@ -1043,6 +1047,30 @@ class Film {
       if (this.beat === 3 && Math.random() < dt * 20) this.spark([(Math.random() - .5) * 2.2 * this.hx, this.up * .9, (Math.random() - .5) * 2], [0, -.5, 0], [1.5, 1, .35], .014, 3, .2, .1);
     }
   }
+  /** Everything starts as one point, which draws in the light around it. */
+  gatherLight(dt, q) {
+    this.pull = (this.pull || 0) + dt * mix(20, 170, q * q);
+    for (; this.pull > 1; this.pull--) {
+      const a = Math.random() * TAU, R = mix(.5, 1.5, Math.random()) * mix(.6, 1, q), life = mix(.55, .28, q), x = Math.cos(a) * R, y = Math.sin(a) * R, k = -1 / life;
+      this.spark([x, y, .1], [x * k - y * .9, y * k + x * .9, 0], Math.random() < .3 ? [1.7, 1.2, .6] : [.4, 1.5, 1.45], .008 + .008 * Math.random(), life, 0, 0);
+    }
+  }
+  /** And then it bursts outwards: light, spells of every colour, and every card there is. */
+  bang() {
+    const ice = [.4, 1.5, 1.45]; this.introHit = true; this.flash = .16; this.shake = 1; this.glass.pulse = .35; this.sky.burst = .12; this.nextSpell = BANG + 2.4;
+    this.burst([0, 0, 0], ice, 230, 8.5); this.burst([0, 0, .2], [1.7, 1.05, .45], 90, 6);
+    const dim = (c, k) => c.map(x => x * k); this.ring([0, 0, 0], dim(ice, .5), 2.6, .8, null, .1); this.ring([0, 0, -.2], dim([1.0, .7, 1.8], .45), 4.4, 1.15, null, .06); this.ring([0, 0, -.4], dim(ice, .4), 6.6, 1.5, null, .04);
+    this.lamp = { x: 0, y: 0, z: .6, c: [.5, 1.6, 1.5], a: 1.6 };
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .35, far = Math.hypot(this.hx, this.up) * 1.15; this.cast(i, [0, 0, 0], [Math.cos(a) * far, Math.sin(a) * far, i % 2 ? 1.2 : -.8], { bulge: i % 2 ? .55 : -.55, wide: .46, time: .75, delay: i % 3 * .05 }); }
+  }
+  /** The size of the glass while the film opens: a trembling seed, and then a swell past its full size and back. */
+  get grown() {
+    if (!this.intro || this.scene !== 'welcome') return 1;
+    const t = this.sceneT, seed = q => .16 * q * q * (1 + .10 * Math.sin(q * q * 34)), q = t - BANG;
+    return q < 0 ? seed(t / BANG) : 1 - (1 - seed(1)) * Math.exp(-5.2 * q) * Math.cos(7.5 * q);
+  }
+  /** How much of the sky is lit. It is dark until the point bursts. */
+  get dawn() { return this.intro && this.scene === 'welcome' ? mix(.05, 1, step(BANG - .05, BANG + .7, this.sceneT)) : 1; }
   /** Four players' magic, which pours into the same ring. */
   streams() {
     const X = this.hx * 1.25, ends = [[-X, this.up * .95, -1], [X, this.up * .95, -1], [-X, -.95, .4], [X, -.95, .4]], kinds = [WATER, FIRE, GROWTH, LIGHT];
@@ -1067,7 +1095,7 @@ class Film {
       o.z = mix(-15, 5.2, ph); const r = mix(1.15, .92, ph) + .5 * c.r2; o.x = Math.cos(a) * r * Math.max(this.hx * 1.12, 1.35) * wide * mix(1.7, 1, ph); o.y = Math.sin(a) * r * 2.0 * mix(1.5, 1, ph) + .1;
       o.yaw = Math.cos(a) * -.9 + Math.sin(T * .5 + i) * .55 + (c.r3 > .72 ? Math.PI : 0); o.pitch = Math.sin(a) * .7 + .3 * Math.sin(T * .6 + i * 2); o.roll = a - 1.57 + .5 * c.r2; o.bend = .45; o.s = 1;
       o.a = step(0, .12, ph) * step(1, .95, ph); if (ph < c.phase - .5) { o.snap = true; c.spent = null; } c.phase = ph;
-      if (this.intro) { const g = easeOut((t - .85 - c.r2 * .25) / 1.7); o.x *= g; o.y *= g; o.z = mix(-.3, o.z, g); o.roll += (1 - g) * 5; o.a *= step(0, .12, g); o.k = 60; if (t < .85) { o.a = 0; o.snap = true; } }
+      if (this.intro) { const g = easeOut((t - BANG - c.r2 * .22) / 1.6); o.x *= g; o.y *= g; o.z = mix(-.3, o.z, g); o.roll += (1 - g) * 5; o.a *= step(0, .12, g); o.s *= mix(.25, 1, step(0, .5, g)); o.k = 60; if (t < BANG) { o.a = 0; o.snap = true; } }
     } else if (this.scene === 'cards') {
       if (i < 7) { // Your hand: seven cards, like the icon
         const n = i - 3, w = Math.min(1, this.hx / 1.75), a = -n * .235 * w; o.roll = a; o.x = -Math.sin(a) * 2.6; o.y = Math.cos(a) * 2.6 - 2.46 + .03 * Math.sin(T * 1.2 + i); o.z = -.72 + i * .06; o.s = 1.0; o.pitch = -.08; o.yaw = 0; o.bend = .03; o.foil = .7;
@@ -1211,7 +1239,7 @@ class Film {
     else if (shapes) { g.next = null; if (!shapes.includes(g.from)) { g.to = shapes[0]; g.pour = 0; } else if (shapes.length > 1 && g.since > 1.7) { g.to = shapes[(shapes.indexOf(g.from) + 1) % shapes.length]; g.pour = 0; } }
     g.glow = e(g.glow, found ? .9 : 1, 1.8); g.flow = e(g.flow, found ? .8 : 1, 1.6); g.drop = e(g.drop, found ? 0 : 1, 1.6); g.pulse = Math.max(0, g.pulse - dt / 1.4);
     this.clear = e(this.clear || 0, found && this.scene !== 'cards' ? 1 : 0, 3);
-    const falling = this.intro && this.sceneT < .85; g.presence = e(g.presence, this.ending != null ? 0 : falling ? 1 : hide ? .0 : 1, falling ? 9 : 4); if (this.intro && this.sceneT > 4) this.intro = false;
+    g.presence = e(g.presence, this.ending != null || hide ? 0 : 1, 4); if (this.intro && this.sceneT > BANG + 3.2) this.intro = false;
   }
 
   // MARK: - Drawing
@@ -1229,7 +1257,7 @@ class Film {
   render() {
     const gl = this.gl, { sky, glass: G, slot: S } = this; let u;
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
-    this.to(this.skyT); u = this.use(this.p.sky); gl.uniform2f(u.uHalf, this.w / 200 / S.unit, this.h / 200 / S.unit); gl.uniform1f(u.uWhirl, sky.whirl); gl.uniform1f(u.uRays, sky.rays); gl.uniform1f(u.uBurst, sky.burst + this.flash * .5); gl.uniform3fv(u.uTintA, sky.a); gl.uniform3fv(u.uTintB, sky.b); this.fill();
+    this.to(this.skyT); u = this.use(this.p.sky); gl.uniform2f(u.uHalf, this.w / 200 / S.unit, this.h / 200 / S.unit); gl.uniform1f(u.uWhirl, sky.whirl); gl.uniform1f(u.uRays, sky.rays); gl.uniform1f(u.uBurst, sky.burst + this.flash * .5); gl.uniform3fv(u.uTintA, sky.a.map(x => x * this.dawn)); gl.uniform3fv(u.uTintB, sky.b.map(x => x * this.dawn)); this.fill();
     this.to(this.main); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); u = this.use(this.p.copy); this.bind(this.skyT.tex); this.fill();
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
@@ -1242,7 +1270,7 @@ class Film {
     gl.disable(gl.BLEND); this.to(this.behind); u = this.use(this.p.down); gl.uniform2f(u.uPx, .5 / this.main.w, .5 / this.main.h); gl.uniform1f(u.uCut, 0); this.bind(this.main.tex); this.fill();
     this.to(this.main); gl.enable(gl.BLEND);
     if (G.presence > .01) {
-      const px = this.scale, near = DIST / Math.max(1.1, this.dist), unit = S.unit * px * near; let y = S.y; if (this.intro && this.sceneT < .85) y -= (1 - (this.sceneT / .85) ** 2.2) * this.h * .62;
+      const px = this.scale, near = DIST / Math.max(1.1, this.dist), unit = S.unit * px * near * this.grown, y = S.y;
       const cx = S.x * px, cy = y * px, r = 192 * unit; const x0 = Math.max(0, cx - r), y0 = Math.max(0, this.main.h - cy - r); gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, y0, Math.max(0, Math.min(this.main.w, cx + r) - x0), Math.max(0, Math.min(this.main.h, this.main.h - cy + r) - y0));
       u = this.use(this.p.glass); this.bind(this.behind.tex); gl.uniform2f(u.uCenter, cx, cy); gl.uniform2f(u.uRes, this.main.w, this.main.h);
       const m = G.pour * G.pour * (3 - 2 * G.pour), A = FORM_TINT[G.from], B = FORM_TINT[G.to], a = A ? 1 - m : 0, b = B ? m : 0, sum = a + b, tint = sum > .001 ? [0, 1, 2].map(i => ((A?.[i] || 0) * a + (B?.[i] || 0) * b) / sum) : [0, 0, 0];
@@ -1290,9 +1318,10 @@ class Film {
     const m = this.cam; gl.uniformMatrix3fv(u.uTurn, false, turn || [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]]); this.fill();
   }
   tilt(p) { const c = Math.cos(p), s = Math.sin(p); return [1, 0, 0, 0, c, s, 0, -s, c]; }
-  drawRings() { for (const r of this.rings) this.fx(1, r.at, r.turn, r.size, r.color, r.t); }
+  drawRings() { for (const r of this.rings) this.fx(1, r.at, r.turn, r.size * mix(r.from, 1, r.t ** .8), r.color, r.t); }
   /** Rune circles belong to the places where something is called forth. */
   circles() {
+    if (this.intro && this.scene === 'welcome' && this.sceneT < BANG) { const q = this.sceneT / BANG; const lit = step(0, .12, q) * (1 + .15 * Math.sin(q * q * 34)); this.fx(0, [0, 0, 0], null, .22 + .9 * q ** 3, [.10, .34, .36], lit); this.fx(0, [0, 0, .01], null, .05 + .20 * q ** 3, [2.2, 3.2, 3.1], lit); }
     const t = this.sceneT, flat = this.tilt(-1.18), k = x => x.map(v => v * .55);
     if (this.scene === 'cards') this.fx(2, [0, .1, -1.1], null, 1.95, k([.25, .95, .92]), step(.1, 2, t));
     if (this.scene === 'tutor') { const c = FORM_TINT[this.glass.to]; this.fx(2, [0, -.98, 0], flat, 2.35, k(c ? c.map(x => x * 1.1) : [.55, .42, 1.2]), step(0, 1.6, t)); }
@@ -1307,7 +1336,7 @@ class Film {
     const gl = this.gl, u = this.use(this.p.laser ||= this.program(FX_VERT, LASER_FRAG)), y = Math.sin((q - .2) / .8 * Math.PI) ; gl.uniform3f(u.uAt, 0, .02, 1.12); gl.uniformMatrix3fv(u.uTurn, false, this.tilt(0)); gl.uniform1f(u.uSize, .92); gl.uniform1f(u.uA, clamp((q - .22) / .62)); gl.uniform1f(u.uOn, step(.18, .30, q) * step(1, .9, q)); this.fill(); return y;
   }
   drawSparks(front) {
-    const gl = this.gl, M = this.sparkMesh, d = M.data, s = this.sparks; let j = 0, n = 0;
+    const gl = this.gl, M = this.sparkMesh, d = M.data, s = this.sparks, dawn = this.dawn; let j = 0, n = 0;
     for (let i = 0; i < SPARKS; i++) {
       const m = i * 5, l = s.m[m], a = i * 3; if (l <= 0 || (s.p[a + 2] > 0) !== front) continue; const f = l / s.m[m + 1];
       d[j++] = s.p[a]; d[j++] = s.p[a + 1]; d[j++] = s.p[a + 2]; d[j++] = s.m[m + 2] * (.5 + .5 * f); d[j++] = s.v[a]; d[j++] = s.v[a + 1]; d[j++] = s.v[a + 2]; d[j++] = 1; d[j++] = s.c[a]; d[j++] = s.c[a + 1]; d[j++] = s.c[a + 2]; d[j++] = Math.min(1, f * 2.5) * (.75 + .25 * Math.sin(this.time * 24 + i)); n++;
@@ -1316,7 +1345,7 @@ class Film {
     for (let i = 0; i < this.dust.length; i++) {
       const [a, b, c, e] = this.dust[i], z = mix(-7, 4.2, (c + this.time * .008) % 1); if ((z > 0) !== front) continue; const w = 1.15 * (1 - z / DIST);
       d[j++] = ((a + .02 * Math.sin(this.time * .3 + i)) * 2 - 1) * this.hx * w; d[j++] = (((b + this.time * .006 * (1 + e)) % 1) * (this.up + this.down) - this.down) * w; d[j++] = z; d[j++] = .009 + .012 * e; d[j++] = 0; d[j++] = 0; d[j++] = 0; d[j++] = 0;
-      const h = (e * 7 + i) % 3 | 0, tw = .25 + .35 * (.5 + .5 * Math.sin(this.time * (1 + e) + i)); d[j++] = [.35, .7, 1.1][h] * tw; d[j++] = [1.1, .6, .85][h] * tw; d[j++] = [1.05, 1.3, .5][h] * tw; d[j++] = this.fade; n++;
+      const h = (e * 7 + i) % 3 | 0, tw = .25 + .35 * (.5 + .5 * Math.sin(this.time * (1 + e) + i)); d[j++] = [.35, .7, 1.1][h] * tw; d[j++] = [1.1, .6, .85][h] * tw; d[j++] = [1.05, 1.3, .5][h] * tw; d[j++] = this.fade * dawn; n++;
     }
     if (!n) return; this.use(this.p.spark); gl.bindVertexArray(M.vao); gl.bindBuffer(gl.ARRAY_BUFFER, M.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d, 0, j); gl.drawElementsInstanced(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0, n);
   }
