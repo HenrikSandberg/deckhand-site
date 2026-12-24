@@ -184,7 +184,7 @@ footer{{padding:56px 0 80px;color:var(--t3);font-size:14px}}
 <p class="lead">Deckhand-familien brukes for produktbegreper. Vanlige handlinger (del, slett, innstillinger) bruker SF Symbols på Apple og Material Symbols Rounded på Android og nettet. Grammatikk: 100-enheters rutenett, 5,5 strek, runde ender og hjørner, sekundærstreker på 62 % opasitet, og én massiv gnist per ikon.</p>
 <div class="glyphs">{glyphs}</div>
 <h3>Spillsymboler</h3>
-<p class="lead" style="font-size:14px;margin-bottom:16px">Mana- og spillsymbolene er fra Mana-fonten (Andrew Gioia, SIL OFL). Symbolene i seg selv tilhører Wizards of the Coast og brukes under deres Fan Content Policy, akkurat som i dag.</p>
+<p class="lead" style="font-size:14px;margin-bottom:16px">Mana- og spillsymbolene er tegnet fra bunnen av for Deckhand, slik at de kjennes igjen fra kortene. Selve symbolene tilhører Wizards of the Coast.</p>
 <div class="syms">{symbols}</div>
 </section>
 
