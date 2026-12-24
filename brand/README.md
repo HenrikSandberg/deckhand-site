@@ -28,7 +28,7 @@ Open `brand/index.html` (served at `/brand/`) for the visual guide.
 | `logo/` | Mark in four finishes + mono, wordmark (outlined Inter Display SemiBold), lockups; PNGs in `logo/png/` |
 | `app-icon/` | Full-bleed square masters (platforms apply their own mask), favicon, Android adaptive icon XML |
 | `icons/` | Eleven Deckhand glyphs as SVG (`currentColor`), PNG (96 px, white/midnight/aether) and Android VectorDrawable |
-| `game-symbols/` | Mana and game symbols from the Mana font (Andrew Gioia, SIL OFL). Symbols are Wizards of the Coast property, used under the Fan Content Policy |
+| `game-symbols/` | Mana and game symbols drawn from scratch for Deckhand (`Tools/build_game_symbols.py` in the Apple repo). The symbols they depict belong to Wizards of the Coast |
 | `graphics/` | Spark motif, atmosphere backgrounds, 1200×630 share image |
 | `tutor/` | Tutor (AI deckbuilder) look: film tokens, glyphs, 3D needle, Metal/AGSL/GLSL shaders, waiting animation guide |
 
