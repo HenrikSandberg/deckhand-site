@@ -17,6 +17,8 @@ releases.html   What's new — release notes, rendered from releases.json
 support.html    FAQ and the bug-report form   (App Store "Support URL")
 privacy.html    Privacy policy                (App Store "Privacy Policy URL")
 css/style.css   All styling, no framework or build step
+film.html       The film behind the hero, built from film/ in the Android repo. Don't edit it here
+js/film.js      Loads the film and pauses it when it is out of sight
 js/support.js   Sends the support form to the Worker
 img/            App icon and App Store screenshots (WebP)
 worker/         Cloudflare Worker that turns form reports into GitHub issues
