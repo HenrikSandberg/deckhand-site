@@ -31,6 +31,8 @@ export const PLATFORMS = {
   mac: "Mac",
   iphone: "iPhone",
   ipad: "iPad",
+  android: "Android",
+  web: "Web app",
   other: "Other",
 };
 
