@@ -32,7 +32,7 @@ package.json      Only marks the folder as ES modules and defines `npm test`
   1. Bodies over 20 KB are refused (413 `too_large`), malformed JSON is 400 `bad_request`.
   2. A filled-in `website` field (the honeypot) gets a fake `{ ok: true }` and nothing happens.
   3. Validation: `kind` is `bug`/`feature`/`question`, title 3–120 characters,
-     description 10–5000, `platform` is `mac`/`iphone`/`ipad`/`other`, versions ≤ 40,
+     description 10–5000, `platform` is `mac`/`iphone`/`ipad`/`android`/`web`/`other`, versions ≤ 40,
      email ≤ 254 and roughly email-shaped, `lang` is `en`/`nb`. Failure is 400
      `invalid_field` with `field`.
   4. Turnstile is verified with `siteverify` (secret, token, `CF-Connecting-IP`).

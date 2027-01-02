@@ -112,6 +112,12 @@ describe("validateSubmission", () => {
     });
   }
 
+  for (const platform of ["mac", "iphone", "ipad", "android", "web", "other"]) {
+    test(`accepts the platform ${platform}`, () => {
+      assert.equal(validateSubmission({ ...validBody(), platform }).ok, true);
+    });
+  }
+
   test("accepts the boundary lengths", () => {
     assert.equal(validateSubmission({ ...validBody(), title: "abc" }).ok, true);
     assert.equal(validateSubmission({ ...validBody(), title: "x".repeat(120) }).ok, true);

@@ -31,7 +31,25 @@
   var button = form.querySelector('button[type="submit"]');
   var sending = false;
 
+  // The apps open the form with what they know about the device already filled in:
+  // support.html?platform=android&os=Android%2016&version=2.1.0%20(6)#contact
+  function prefill() {
+    var query = new URLSearchParams(window.location.search);
+    var platform = form.elements.platform;
+    var wanted = query.get("platform");
+    for (var i = 0; i < platform.options.length; i++) {
+      if (platform.options[i].value === wanted) platform.value = wanted;
+    }
+    [["os", "osVersion"], ["version", "appVersion"]].forEach(function (pair) {
+      var text = query.get(pair[0]);
+      if (text) form.elements[pair[1]].value = text.slice(0, 40);
+    });
+  }
+
+  prefill();
   form.hidden = false;
+  // The form was hidden when the browser looked for #contact, so the page may have been too short.
+  if (window.location.hash === "#contact") document.getElementById("contact").scrollIntoView();
 
   function showStatus(message, kind) {
     status.className = "status is-" + kind;
@@ -96,6 +114,21 @@
     form.setAttribute("aria-busy", isSending ? "true" : "false");
   }
 
+  function post(payload) {
+    return fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      credentials: "omit",
+      referrerPolicy: "strict-origin"
+    }).then(function (response) {
+      return response.json().then(
+        function (body) { return { response: response, body: body }; },
+        function () { return { response: response, body: null }; }
+      );
+    });
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (sending) return;
@@ -135,23 +168,22 @@
 
     setSending(true);
 
-    fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      credentials: "omit",
-      referrerPolicy: "strict-origin"
-    })
-      .then(function (response) {
-        return response.json().then(
-          function (body) { return { response: response, body: body }; },
-          function () { return { response: response, body: null }; }
-        );
+    post(payload)
+      .then(function (result) {
+        // A Worker older than this page doesn't know every device. It refuses before it uses
+        // the spam check, so the report can go again as "other" with the device in the text.
+        var body = result.body;
+        if (!body || body.error !== "invalid_field" || body.field !== "platform") return result;
+        var select = form.elements.platform;
+        payload.osVersion = (select.options[select.selectedIndex].text + ": " + (payload.osVersion || "?")).slice(0, 40);
+        payload.platform = "other";
+        return post(payload);
       })
       .then(function (result) {
         var body = result.body;
         if (result.response.ok && body && body.ok) {
           form.reset();
+          prefill();
           showStatus(body.number ? t("success", { number: body.number }) : t("successNoNumber"), "success");
           return;
         }
